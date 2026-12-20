@@ -1,12 +1,11 @@
 {
-  "servers": 100,
+  "servers": 89,
   "protocols": {
-    "hysteria2": 1,
     "ss": 44,
-    "trojan": 30,
-    "vless": 4,
-    "vmess": 21
+    "trojan": 25,
+    "vless": 13,
+    "vmess": 7
   },
   "sources": 6,
-  "candidates_checked": 180
+  "candidates_checked": 179
 }
