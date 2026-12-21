@@ -1,11 +1,30 @@
 {
-  "servers": 87,
-  "protocols": {
-    "ss": 41,
-    "trojan": 25,
-    "vless": 13,
-    "vmess": 8
-  },
-  "sources": 6,
-  "candidates_checked": 177
+ "updated_at": "2026-12-21T08:30:29.581535+00:00",
+ "geo_method": "geoip-mmdb",
+ "real_test": true,
+ "sources_ok": 9,
+ "links_parsed": 21149,
+ "candidates": {
+  "JP": 381,
+  "DE": 2192,
+  "NL": 1094,
+  "SG": 462,
+  "FI": 301
+ },
+ "tested": 250,
+ "passed": 94,
+ "servers": {
+  "JP": 36,
+  "DE": 20,
+  "NL": 20,
+  "SG": 15,
+  "FI": 12
+ },
+ "protocols": {
+  "ss": 41,
+  "trojan": 2,
+  "vless": 38,
+  "vmess": 22
+ },
+ "runtime_sec": 157
 }

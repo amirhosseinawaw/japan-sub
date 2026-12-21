@@ -1,0 +1,1328 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+proxies:
+- name: 🇯🇵 JP-01 | ss | 477ms | 10Mbps
+  server: 8.216.17.86
+  port: 6666
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-02 | ss | 480ms | 10Mbps
+  server: 47.74.0.207
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-03 | ss | 481ms | 10Mbps
+  server: 8.216.9.142
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-04 | ss | 481ms | 10Mbps
+  server: 8.216.8.176
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-05 | ss | 483ms | 10Mbps
+  server: 47.74.41.139
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-06 | ss | 484ms | 10Mbps
+  server: 47.245.42.226
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-07 | ss | 473ms | 0Mbps
+  server: 8.209.221.183
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-08 | ss | 478ms | 0Mbps
+  server: 8.211.130.59
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-09 | ss | 483ms | 0Mbps
+  server: 8.216.18.167
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-10 | ss | 484ms
+  server: 47.91.2.13
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-11 | ss | 486ms | 0Mbps
+  server: 8.216.17.189
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-12 | ss | 486ms | 0Mbps
+  server: 8.211.174.191
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-13 | ss | 493ms
+  server: 47.245.32.129
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-14 | trojan | 657ms | 10Mbps
+  server: logical-kodiak.otter826.click
+  port: 443
+  udp: true
+  type: trojan
+  network: tcp
+  password: UX82473651
+  tls: true
+  servername: logical-kodiak.otter826.click
+- name: 🇯🇵 JP-15 | vless | 660ms | 9Mbps
+  server: 103.137.215.121
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
+    short-id: 9de0781494911ff3
+- name: 🇯🇵 JP-16 | vmess | 629ms
+  server: 168.110.63.247
+  port: 8081
+  udp: true
+  type: vmess
+  uuid: c3bde296-8e44-4b8c-a325-577d5b3cc7c8
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /vless
+- name: 🇯🇵 JP-17 | vless | 662ms
+  server: 23.175.24.62
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: f0c9d84f-f740-4652-9ebb-d9dcca00c69f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: c5WKO-7R68EgLXpsoa0ShJa0jN8adOSXOiKq7Vrr6xU
+    short-id: a63367d06006b716
+- name: 🇯🇵 JP-18 | ss | 689ms
+  server: 8.216.15.46
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-19 | ss | 691ms
+  server: 47.245.54.15
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-20 | ss | 700ms
+  server: 8.216.16.102
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-21 | vless | 776ms | 9Mbps
+  server: 139.162.91.209
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
+    short-id: 83fcd6d1
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 JP-22 | vless | 775ms | 8Mbps
+  server: 139.162.91.137
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
+    short-id: 0c0c806b
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 JP-23 | vless | 787ms | 9Mbps
+  server: 172.105.197.24
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
+    short-id: 772bef67
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 JP-24 | vless | 792ms | 9Mbps
+  server: 45.76.100.165
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 JP-25 | vless | 799ms | 8Mbps
+  server: 139.162.91.182
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 JP-26 | ss | 899ms
+  server: 47.74.18.249
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-27 | ss | 916ms | 0Mbps
+  server: 8.216.6.19
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-28 | ss | 1116ms
+  server: 8.209.236.164
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-29 | ss | 1295ms | 0Mbps
+  server: 8.209.245.25
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-30 | ss | 1512ms | 0Mbps
+  server: 8.216.17.52
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-31 | ss | 1718ms
+  server: 8.216.4.158
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-32 | ss | 1784ms
+  server: 8.216.0.168
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-33 | ss | 2393ms
+  server: 47.74.17.125
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-34 | ss | 3408ms | 0Mbps
+  server: 8.216.9.217
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-35 | ss | 3398ms
+  server: 47.74.24.29
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 JP-36 | ss | 4955ms
+  server: 8.216.7.10
+  port: 6666
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇩🇪 DE-01 | ss | 281ms | 16Mbps
+  server: 185.176.204.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 DE-02 | ss | 285ms | 17Mbps
+  server: 64.204.147.225
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 DE-03 | ss | 286ms | 17Mbps
+  server: 64.204.147.207
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 DE-04 | ss | 286ms | 17Mbps
+  server: 185.176.204.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 DE-05 | ss | 288ms | 17Mbps
+  server: 185.176.204.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 DE-06 | ss | 295ms | 17Mbps
+  server: 64.204.147.63
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 DE-07 | vless | 373ms | 18Mbps
+  server: 163.245.42.56
+  port: 443
+  udp: true
+  type: vless
+  network: raw
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: mother-earth.fyi
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: ''
+- name: 🇩🇪 DE-08 | vless | 372ms | 16Mbps
+  server: 9.247.23.209
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: mother-earth.fyi
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: ''
+- name: 🇩🇪 DE-09 | vless | 376ms | 18Mbps
+  server: 9.247.23.209
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: mother-earth.fyi
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: ''
+- name: 🇩🇪 DE-10 | vless | 376ms | 17Mbps
+  server: 163.245.42.56
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: mother-earth.fyi
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: ''
+- name: 🇩🇪 DE-11 | vless | 381ms | 17Mbps
+  server: 43.165.5.26
+  port: 8443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 745ea82b-6b0b-4e43-9647-1e395cfe7b52
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: PazJ-i3AKotXVHr9rXwoh2Yb6oBUNED5AlVJi7ZwuGA
+    short-id: 3a6b5256
+- name: 🇩🇪 DE-12 | vless | 380ms | 16Mbps
+  server: 64.204.147.79
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇩🇪 DE-13 | vless | 385ms | 16Mbps
+  server: 64.204.147.187
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇩🇪 DE-14 | vless | 378ms | 13Mbps
+  server: 64.204.147.178
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇩🇪 DE-15 | vless | 389ms | 16Mbps
+  server: 64.204.147.151
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇩🇪 DE-16 | vless | 380ms | 12Mbps
+  server: 216.106.187.170
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  tls: true
+  servername: kuruish.org
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 🇩🇪 DE-17 | vless | 398ms | 6Mbps
+  server: 155.254.35.151
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 52e7885a-48e3-49cf-9dbc-c6eccffcdb6b
+  flow: xtls-rprx-vision
+  tls: true
+  servername: dl.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: VcDy9P0ADqhnoVqFH2g4TpcsLMqGt_IxkOhlY-e2zDU
+    short-id: feb3ad46
+- name: 🇩🇪 DE-18 | vless | 552ms | 1Mbps
+  server: voucherportal.cleanfoodshop.org
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
+  tls: true
+  servername: voucherportal.cleanfoodshop.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /media/ws/
+- name: 🇩🇪 DE-19 | vless | 742ms | 12Mbps
+  server: 83.243.86.217
+  port: 8443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  flow: xtls-rprx-vision
+  tls: true
+  servername: durov.sky-vault.top
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: 3cbc3d737fb9c4af
+- name: 🇩🇪 DE-20 | vless | 1003ms
+  server: 5.187.3.230
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: ecb8705f-2c6d-5d61-a380-c8dae47e549d
+  flow: xtls-rprx-vision
+  tls: true
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: dkupLeQcKji0F7rHfXsb8t3jJLXfLpnKBRXkIzxQ6VI
+    short-id: aa01ff8da4384582
+- name: 🇳🇱 NL-01 | vmess | 86ms
+  server: 94.237.124.252
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 3956b779-ff76-49e0-9076-9727a913eaa4
+  alterId: 0
+  cipher: auto
+  network: httpupgrade
+- name: 🇳🇱 NL-02 | vless | 86ms
+  server: 167.17.70.66
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: 43BCAE0A-10A6-4003-8615-BD510F4215BA
+  tls: true
+  servername: fr-free.fastestrelay.com
+  ws-opts:
+    path: /700gvl-us-free
+- name: 🇳🇱 NL-03 | vless | 86ms
+  server: fr-free.fastestrelay.com
+  port: 443
+  udp: true
+  type: vless
+  network: ws
+  uuid: 43BCAE0A-10A6-4003-8615-BD510F4215BA
+  tls: true
+  servername: fr-free.fastestrelay.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /700gvl-us-free
+    headers:
+      Host: fr-free.fastestrelay.com
+- name: 🇳🇱 NL-04 | vless | 86ms
+  server: 51.158.206.34
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇳🇱 NL-05 | vless | 86ms
+  server: 51.158.206.26
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇳🇱 NL-06 | vless | 86ms
+  server: 51.158.206.26
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇳🇱 NL-07 | vless | 86ms
+  server: 51.158.206.34
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇳🇱 NL-08 | vless | 86ms
+  server: 51.158.206.34
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇳🇱 NL-09 | vless | 86ms
+  server: 51.158.206.34
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇳🇱 NL-10 | ss | 87ms
+  server: 95.155.131.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇱 NL-11 | ss | 87ms
+  server: dash.chiex.ir
+  port: 1349
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: tTpQALq-J0BAFcJDEL232aSdkO91bPNk
+- name: 🇳🇱 NL-12 | ss | 87ms
+  server: leviko-nl0400.shopingggg.ir
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇱 NL-13 | ss | 87ms
+  server: 95.155.131.144
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇱 NL-14 | ss | 87ms
+  server: 95.155.131.72
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇱 NL-15 | trojan | 87ms
+  server: 66.163.127.225
+  port: 443
+  udp: true
+  type: trojan
+  network: tcp
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  tls: true
+  servername: cdn.indyourperfectremotetechjobfromthecomfortofhome.com
+- name: 🇳🇱 NL-16 | vless | 87ms
+  server: foriran.captain-na.com
+  port: 49448
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: 896ca4
+- name: 🇳🇱 NL-17 | vless | 87ms
+  server: 89.105.195.149
+  port: 443
+  udp: true
+  type: vless
+  network: grpc
+  uuid: 1653818d-532e-46be-b825-384107fb7c3a
+  tls: true
+  servername: data.mediacorphub.org
+  client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: home.v2.MetricsService
+- name: 🇳🇱 NL-18 | vless | 87ms
+  server: 72.57.78.170
+  port: 443
+  udp: true
+  type: vless
+  network: xhttp
+  uuid: 30371d35-af2a-4ed4-a7c7-d45a03a37a4d
+  tls: true
+  servername: www.samsung.com
+  reality-opts:
+    public-key: AzPKg6bNSyxN9wWNYPbYKtxbh6z4OxyryhNoa_U-u2Y
+    short-id: fced7dc1d1f38b1e
+- name: 🇳🇱 NL-19 | vless | 87ms
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  udp: true
+  type: vless
+  network: ws
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 🇳🇱 NL-20 | vless | 87ms
+  server: 51.158.206.93
+  port: 23576
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇸🇬 SG-01 | vmess | 673ms | 7Mbps
+  server: 149.88.23.202
+  port: 18000
+  udp: true
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: raw
+- name: 🇸🇬 SG-02 | vmess | 695ms | 7Mbps
+  server: 149.88.23.207
+  port: 18000
+  udp: true
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+- name: 🇸🇬 SG-03 | vmess | 895ms | 7Mbps
+  server: 178.83.114.89
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-04 | vmess | 906ms | 7Mbps
+  server: 178.83.114.89
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-05 | vmess | 904ms | 7Mbps
+  server: 178.83.114.26
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-06 | vmess | 905ms | 7Mbps
+  server: 178.83.114.69
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-07 | vmess | 911ms | 7Mbps
+  server: 178.83.114.17
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-08 | vmess | 914ms | 7Mbps
+  server: 178.83.114.71
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-09 | vmess | 918ms | 7Mbps
+  server: 178.83.114.69
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-10 | vmess | 917ms | 7Mbps
+  server: 178.83.114.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-11 | vmess | 927ms | 7Mbps
+  server: 178.83.114.78
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-12 | vless | 926ms | 3Mbps
+  server: 149.88.106.72
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇸🇬 SG-13 | vmess | 928ms
+  server: 178.83.114.98
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-14 | vmess | 938ms
+  server: 178.83.114.42
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇬 SG-15 | vmess | 6845ms
+  server: 178.83.114.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-01 | ss | 343ms | 14Mbps
+  server: 107.149.35.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇫🇮 FI-02 | ss | 346ms | 14Mbps
+  server: 107.149.35.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇫🇮 FI-03 | vmess | 451ms | 14Mbps
+  server: 107.149.35.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-04 | vmess | 455ms | 13Mbps
+  server: 107.149.35.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-05 | vmess | 463ms | 14Mbps
+  server: 107.149.35.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-06 | vmess | 461ms | 13Mbps
+  server: 107.149.35.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-07 | vmess | 466ms | 14Mbps
+  server: 107.149.35.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-08 | vmess | 466ms | 13Mbps
+  server: 107.149.35.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇫🇮 FI-09 | vless | 459ms | 11Mbps
+  server: 107.149.35.16
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇫🇮 FI-10 | vless | 480ms | 11Mbps
+  server: 107.149.35.16
+  port: 52014
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇫🇮 FI-11 | vless | 516ms | 11Mbps
+  server: 77.83.247.149
+  port: 443
+  udp: true
+  type: vless
+  network: tcp
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+- name: 🇫🇮 FI-12 | ss | 4347ms
+  server: 213.176.92.148
+  port: 40647
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+proxy-groups:
+- name: AUTO
+  type: url-test
+  proxies:
+  - 🇯🇵 JP-01 | ss | 477ms | 10Mbps
+  - 🇯🇵 JP-02 | ss | 480ms | 10Mbps
+  - 🇯🇵 JP-03 | ss | 481ms | 10Mbps
+  - 🇯🇵 JP-04 | ss | 481ms | 10Mbps
+  - 🇯🇵 JP-05 | ss | 483ms | 10Mbps
+  - 🇯🇵 JP-06 | ss | 484ms | 10Mbps
+  - 🇯🇵 JP-07 | ss | 473ms | 0Mbps
+  - 🇯🇵 JP-08 | ss | 478ms | 0Mbps
+  - 🇯🇵 JP-09 | ss | 483ms | 0Mbps
+  - 🇯🇵 JP-10 | ss | 484ms
+  - 🇯🇵 JP-11 | ss | 486ms | 0Mbps
+  - 🇯🇵 JP-12 | ss | 486ms | 0Mbps
+  - 🇯🇵 JP-13 | ss | 493ms
+  - 🇯🇵 JP-14 | trojan | 657ms | 10Mbps
+  - 🇯🇵 JP-15 | vless | 660ms | 9Mbps
+  - 🇯🇵 JP-16 | vmess | 629ms
+  - 🇯🇵 JP-17 | vless | 662ms
+  - 🇯🇵 JP-18 | ss | 689ms
+  - 🇯🇵 JP-19 | ss | 691ms
+  - 🇯🇵 JP-20 | ss | 700ms
+  - 🇯🇵 JP-21 | vless | 776ms | 9Mbps
+  - 🇯🇵 JP-22 | vless | 775ms | 8Mbps
+  - 🇯🇵 JP-23 | vless | 787ms | 9Mbps
+  - 🇯🇵 JP-24 | vless | 792ms | 9Mbps
+  - 🇯🇵 JP-25 | vless | 799ms | 8Mbps
+  - 🇯🇵 JP-26 | ss | 899ms
+  - 🇯🇵 JP-27 | ss | 916ms | 0Mbps
+  - 🇯🇵 JP-28 | ss | 1116ms
+  - 🇯🇵 JP-29 | ss | 1295ms | 0Mbps
+  - 🇯🇵 JP-30 | ss | 1512ms | 0Mbps
+  - 🇯🇵 JP-31 | ss | 1718ms
+  - 🇯🇵 JP-32 | ss | 1784ms
+  - 🇯🇵 JP-33 | ss | 2393ms
+  - 🇯🇵 JP-34 | ss | 3408ms | 0Mbps
+  - 🇯🇵 JP-35 | ss | 3398ms
+  - 🇯🇵 JP-36 | ss | 4955ms
+  - 🇩🇪 DE-01 | ss | 281ms | 16Mbps
+  - 🇩🇪 DE-02 | ss | 285ms | 17Mbps
+  - 🇩🇪 DE-03 | ss | 286ms | 17Mbps
+  - 🇩🇪 DE-04 | ss | 286ms | 17Mbps
+  - 🇩🇪 DE-05 | ss | 288ms | 17Mbps
+  - 🇩🇪 DE-06 | ss | 295ms | 17Mbps
+  - 🇩🇪 DE-07 | vless | 373ms | 18Mbps
+  - 🇩🇪 DE-08 | vless | 372ms | 16Mbps
+  - 🇩🇪 DE-09 | vless | 376ms | 18Mbps
+  - 🇩🇪 DE-10 | vless | 376ms | 17Mbps
+  - 🇩🇪 DE-11 | vless | 381ms | 17Mbps
+  - 🇩🇪 DE-12 | vless | 380ms | 16Mbps
+  - 🇩🇪 DE-13 | vless | 385ms | 16Mbps
+  - 🇩🇪 DE-14 | vless | 378ms | 13Mbps
+  - 🇩🇪 DE-15 | vless | 389ms | 16Mbps
+  - 🇩🇪 DE-16 | vless | 380ms | 12Mbps
+  - 🇩🇪 DE-17 | vless | 398ms | 6Mbps
+  - 🇩🇪 DE-18 | vless | 552ms | 1Mbps
+  - 🇩🇪 DE-19 | vless | 742ms | 12Mbps
+  - 🇩🇪 DE-20 | vless | 1003ms
+  - 🇳🇱 NL-01 | vmess | 86ms
+  - 🇳🇱 NL-02 | vless | 86ms
+  - 🇳🇱 NL-03 | vless | 86ms
+  - 🇳🇱 NL-04 | vless | 86ms
+  - 🇳🇱 NL-05 | vless | 86ms
+  - 🇳🇱 NL-06 | vless | 86ms
+  - 🇳🇱 NL-07 | vless | 86ms
+  - 🇳🇱 NL-08 | vless | 86ms
+  - 🇳🇱 NL-09 | vless | 86ms
+  - 🇳🇱 NL-10 | ss | 87ms
+  - 🇳🇱 NL-11 | ss | 87ms
+  - 🇳🇱 NL-12 | ss | 87ms
+  - 🇳🇱 NL-13 | ss | 87ms
+  - 🇳🇱 NL-14 | ss | 87ms
+  - 🇳🇱 NL-15 | trojan | 87ms
+  - 🇳🇱 NL-16 | vless | 87ms
+  - 🇳🇱 NL-17 | vless | 87ms
+  - 🇳🇱 NL-18 | vless | 87ms
+  - 🇳🇱 NL-19 | vless | 87ms
+  - 🇳🇱 NL-20 | vless | 87ms
+  - 🇸🇬 SG-01 | vmess | 673ms | 7Mbps
+  - 🇸🇬 SG-02 | vmess | 695ms | 7Mbps
+  - 🇸🇬 SG-03 | vmess | 895ms | 7Mbps
+  - 🇸🇬 SG-04 | vmess | 906ms | 7Mbps
+  - 🇸🇬 SG-05 | vmess | 904ms | 7Mbps
+  - 🇸🇬 SG-06 | vmess | 905ms | 7Mbps
+  - 🇸🇬 SG-07 | vmess | 911ms | 7Mbps
+  - 🇸🇬 SG-08 | vmess | 914ms | 7Mbps
+  - 🇸🇬 SG-09 | vmess | 918ms | 7Mbps
+  - 🇸🇬 SG-10 | vmess | 917ms | 7Mbps
+  - 🇸🇬 SG-11 | vmess | 927ms | 7Mbps
+  - 🇸🇬 SG-12 | vless | 926ms | 3Mbps
+  - 🇸🇬 SG-13 | vmess | 928ms
+  - 🇸🇬 SG-14 | vmess | 938ms
+  - 🇸🇬 SG-15 | vmess | 6845ms
+  - 🇫🇮 FI-01 | ss | 343ms | 14Mbps
+  - 🇫🇮 FI-02 | ss | 346ms | 14Mbps
+  - 🇫🇮 FI-03 | vmess | 451ms | 14Mbps
+  - 🇫🇮 FI-04 | vmess | 455ms | 13Mbps
+  - 🇫🇮 FI-05 | vmess | 463ms | 14Mbps
+  - 🇫🇮 FI-06 | vmess | 461ms | 13Mbps
+  - 🇫🇮 FI-07 | vmess | 466ms | 14Mbps
+  - 🇫🇮 FI-08 | vmess | 466ms | 13Mbps
+  - 🇫🇮 FI-09 | vless | 459ms | 11Mbps
+  - 🇫🇮 FI-10 | vless | 480ms | 11Mbps
+  - 🇫🇮 FI-11 | vless | 516ms | 11Mbps
+  - 🇫🇮 FI-12 | ss | 4347ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: PROXY
+  type: select
+  proxies:
+  - AUTO
+  - 🇯🇵 JP
+  - 🇩🇪 DE
+  - 🇳🇱 NL
+  - 🇸🇬 SG
+  - 🇫🇮 FI
+- name: 🇯🇵 JP
+  type: url-test
+  proxies:
+  - 🇯🇵 JP-01 | ss | 477ms | 10Mbps
+  - 🇯🇵 JP-02 | ss | 480ms | 10Mbps
+  - 🇯🇵 JP-03 | ss | 481ms | 10Mbps
+  - 🇯🇵 JP-04 | ss | 481ms | 10Mbps
+  - 🇯🇵 JP-05 | ss | 483ms | 10Mbps
+  - 🇯🇵 JP-06 | ss | 484ms | 10Mbps
+  - 🇯🇵 JP-07 | ss | 473ms | 0Mbps
+  - 🇯🇵 JP-08 | ss | 478ms | 0Mbps
+  - 🇯🇵 JP-09 | ss | 483ms | 0Mbps
+  - 🇯🇵 JP-10 | ss | 484ms
+  - 🇯🇵 JP-11 | ss | 486ms | 0Mbps
+  - 🇯🇵 JP-12 | ss | 486ms | 0Mbps
+  - 🇯🇵 JP-13 | ss | 493ms
+  - 🇯🇵 JP-14 | trojan | 657ms | 10Mbps
+  - 🇯🇵 JP-15 | vless | 660ms | 9Mbps
+  - 🇯🇵 JP-16 | vmess | 629ms
+  - 🇯🇵 JP-17 | vless | 662ms
+  - 🇯🇵 JP-18 | ss | 689ms
+  - 🇯🇵 JP-19 | ss | 691ms
+  - 🇯🇵 JP-20 | ss | 700ms
+  - 🇯🇵 JP-21 | vless | 776ms | 9Mbps
+  - 🇯🇵 JP-22 | vless | 775ms | 8Mbps
+  - 🇯🇵 JP-23 | vless | 787ms | 9Mbps
+  - 🇯🇵 JP-24 | vless | 792ms | 9Mbps
+  - 🇯🇵 JP-25 | vless | 799ms | 8Mbps
+  - 🇯🇵 JP-26 | ss | 899ms
+  - 🇯🇵 JP-27 | ss | 916ms | 0Mbps
+  - 🇯🇵 JP-28 | ss | 1116ms
+  - 🇯🇵 JP-29 | ss | 1295ms | 0Mbps
+  - 🇯🇵 JP-30 | ss | 1512ms | 0Mbps
+  - 🇯🇵 JP-31 | ss | 1718ms
+  - 🇯🇵 JP-32 | ss | 1784ms
+  - 🇯🇵 JP-33 | ss | 2393ms
+  - 🇯🇵 JP-34 | ss | 3408ms | 0Mbps
+  - 🇯🇵 JP-35 | ss | 3398ms
+  - 🇯🇵 JP-36 | ss | 4955ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: 🇩🇪 DE
+  type: url-test
+  proxies:
+  - 🇩🇪 DE-01 | ss | 281ms | 16Mbps
+  - 🇩🇪 DE-02 | ss | 285ms | 17Mbps
+  - 🇩🇪 DE-03 | ss | 286ms | 17Mbps
+  - 🇩🇪 DE-04 | ss | 286ms | 17Mbps
+  - 🇩🇪 DE-05 | ss | 288ms | 17Mbps
+  - 🇩🇪 DE-06 | ss | 295ms | 17Mbps
+  - 🇩🇪 DE-07 | vless | 373ms | 18Mbps
+  - 🇩🇪 DE-08 | vless | 372ms | 16Mbps
+  - 🇩🇪 DE-09 | vless | 376ms | 18Mbps
+  - 🇩🇪 DE-10 | vless | 376ms | 17Mbps
+  - 🇩🇪 DE-11 | vless | 381ms | 17Mbps
+  - 🇩🇪 DE-12 | vless | 380ms | 16Mbps
+  - 🇩🇪 DE-13 | vless | 385ms | 16Mbps
+  - 🇩🇪 DE-14 | vless | 378ms | 13Mbps
+  - 🇩🇪 DE-15 | vless | 389ms | 16Mbps
+  - 🇩🇪 DE-16 | vless | 380ms | 12Mbps
+  - 🇩🇪 DE-17 | vless | 398ms | 6Mbps
+  - 🇩🇪 DE-18 | vless | 552ms | 1Mbps
+  - 🇩🇪 DE-19 | vless | 742ms | 12Mbps
+  - 🇩🇪 DE-20 | vless | 1003ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: 🇳🇱 NL
+  type: url-test
+  proxies:
+  - 🇳🇱 NL-01 | vmess | 86ms
+  - 🇳🇱 NL-02 | vless | 86ms
+  - 🇳🇱 NL-03 | vless | 86ms
+  - 🇳🇱 NL-04 | vless | 86ms
+  - 🇳🇱 NL-05 | vless | 86ms
+  - 🇳🇱 NL-06 | vless | 86ms
+  - 🇳🇱 NL-07 | vless | 86ms
+  - 🇳🇱 NL-08 | vless | 86ms
+  - 🇳🇱 NL-09 | vless | 86ms
+  - 🇳🇱 NL-10 | ss | 87ms
+  - 🇳🇱 NL-11 | ss | 87ms
+  - 🇳🇱 NL-12 | ss | 87ms
+  - 🇳🇱 NL-13 | ss | 87ms
+  - 🇳🇱 NL-14 | ss | 87ms
+  - 🇳🇱 NL-15 | trojan | 87ms
+  - 🇳🇱 NL-16 | vless | 87ms
+  - 🇳🇱 NL-17 | vless | 87ms
+  - 🇳🇱 NL-18 | vless | 87ms
+  - 🇳🇱 NL-19 | vless | 87ms
+  - 🇳🇱 NL-20 | vless | 87ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: 🇸🇬 SG
+  type: url-test
+  proxies:
+  - 🇸🇬 SG-01 | vmess | 673ms | 7Mbps
+  - 🇸🇬 SG-02 | vmess | 695ms | 7Mbps
+  - 🇸🇬 SG-03 | vmess | 895ms | 7Mbps
+  - 🇸🇬 SG-04 | vmess | 906ms | 7Mbps
+  - 🇸🇬 SG-05 | vmess | 904ms | 7Mbps
+  - 🇸🇬 SG-06 | vmess | 905ms | 7Mbps
+  - 🇸🇬 SG-07 | vmess | 911ms | 7Mbps
+  - 🇸🇬 SG-08 | vmess | 914ms | 7Mbps
+  - 🇸🇬 SG-09 | vmess | 918ms | 7Mbps
+  - 🇸🇬 SG-10 | vmess | 917ms | 7Mbps
+  - 🇸🇬 SG-11 | vmess | 927ms | 7Mbps
+  - 🇸🇬 SG-12 | vless | 926ms | 3Mbps
+  - 🇸🇬 SG-13 | vmess | 928ms
+  - 🇸🇬 SG-14 | vmess | 938ms
+  - 🇸🇬 SG-15 | vmess | 6845ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: 🇫🇮 FI
+  type: url-test
+  proxies:
+  - 🇫🇮 FI-01 | ss | 343ms | 14Mbps
+  - 🇫🇮 FI-02 | ss | 346ms | 14Mbps
+  - 🇫🇮 FI-03 | vmess | 451ms | 14Mbps
+  - 🇫🇮 FI-04 | vmess | 455ms | 13Mbps
+  - 🇫🇮 FI-05 | vmess | 463ms | 14Mbps
+  - 🇫🇮 FI-06 | vmess | 461ms | 13Mbps
+  - 🇫🇮 FI-07 | vmess | 466ms | 14Mbps
+  - 🇫🇮 FI-08 | vmess | 466ms | 13Mbps
+  - 🇫🇮 FI-09 | vless | 459ms | 11Mbps
+  - 🇫🇮 FI-10 | vless | 480ms | 11Mbps
+  - 🇫🇮 FI-11 | vless | 516ms | 11Mbps
+  - 🇫🇮 FI-12 | ss | 4347ms
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+rules:
+- MATCH,PROXY
