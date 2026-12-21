@@ -1,11 +1,11 @@
 {
-  "servers": 89,
+  "servers": 86,
   "protocols": {
     "ss": 41,
     "trojan": 24,
-    "vless": 16,
+    "vless": 13,
     "vmess": 8
   },
   "sources": 6,
-  "candidates_checked": 180
+  "candidates_checked": 177
 }
