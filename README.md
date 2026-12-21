@@ -7,14 +7,14 @@
 
 | کاربرد | لینک |
 |---|---|
-| 🇯🇵 ژاپن (اصلی) | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/sub.txt` |
-| 🌍 همه کشورها | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/sub_all.txt` |
-| 🇩🇪 آلمان | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/sub_de.txt` |
-| 🇳🇱 هلند | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/sub_nl.txt` |
-| 🇸🇬 سنگاپور | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/sub_sg.txt` |
-| 🇫🇮 فنلاند | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/sub_fi.txt` |
-| Clash / Mihomo | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/clash.yaml` |
-| sing-box | `https://raw.githubusercontent.com/amirhosseinawaw/japan-sub/main/singbox.json` |
+| 🇯🇵 ژاپن (اصلی) | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub.txt` |
+| 🌍 همه کشورها | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_all.txt` |
+| 🇩🇪 آلمان | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_de.txt` |
+| 🇳🇱 هلند | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_nl.txt` |
+| 🇸🇬 سنگاپور | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_sg.txt` |
+| 🇫🇮 فنلاند | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_fi.txt` |
+| Clash / Mihomo | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/clash.yaml` |
+| sing-box | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox.json` |
 
 - **v2rayNG:** ‏Subscription group settings ← ‏+ ← چسباندن لینک ← Update subscription
 - **Karing:** ‏Profiles ← ‏+ ← ‏Add subscription ← چسباندن لینک
