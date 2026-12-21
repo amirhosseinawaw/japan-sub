@@ -2,8 +2,10 @@ name: Update smart subscription
 
 on:
   schedule:
-    # Every 30 minutes (UTC). GitHub may delay scheduled runs a few minutes.
-    - cron: "*/30 * * * *"
+    # Every 10 minutes (UTC). GitHub delays/drops many scheduled
+    # runs on this repo, so asking more often lands a refresh
+    # roughly every 30 minutes in practice.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
