@@ -1,7 +1,8 @@
-name: Update Japan subscription
+name: Update smart subscription
 
 on:
   schedule:
+    # Every 30 minutes (UTC). GitHub may delay scheduled runs a few minutes.
     - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
@@ -20,19 +21,46 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Build Japan subscription
+
+      - name: Install Python deps
+        run: pip install --quiet maxminddb pyyaml
+
+      - name: Download GeoIP country database
+        run: |
+          curl -fsSL -o Country.mmdb \
+            https://github.com/Loyalsoldier/geoip/releases/latest/download/Country.mmdb \
+          || curl -fsSL -o Country.mmdb https://git.io/GeoLite2-Country.mmdb \
+          || echo "GeoIP download failed; script will fall back to ip-api"
+
+      - name: Download sing-box (real connection test)
+        run: |
+          url=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest \
+            | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d['assets'] if a['name'].endswith('-linux-amd64.tar.gz')))" \
+            || echo "https://github.com/SagerNet/sing-box/releases/download/v1.14.10/sing-box-1.14.10-linux-amd64.tar.gz")
+          echo "sing-box: $url"
+          curl -fsSL "$url" -o sing-box.tar.gz
+          tar -xzf sing-box.tar.gz
+          mv sing-box-*/sing-box ./sing-box
+          ./sing-box version
+
+      - name: Build subscriptions
+        env:
+          SINGBOX_BIN: ./sing-box
         run: python3 update.py
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sub.txt sub_plain.txt stats.json
+          git add sub.txt sub_plain.txt sub_all.txt sub_de.txt sub_nl.txt \
+                  sub_sg.txt sub_fi.txt clash.yaml singbox.json \
+                  stats.json history.json
           if git diff --cached --quiet; then
             echo "No change in server list."
           else
-            git commit -m "Update Japan subscription"
+            git commit -m "Update smart subscription ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push
           fi
