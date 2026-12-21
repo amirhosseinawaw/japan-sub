@@ -1,8 +1,8 @@
 {
-  "servers": 86,
+  "servers": 87,
   "protocols": {
     "ss": 41,
-    "trojan": 24,
+    "trojan": 25,
     "vless": 13,
     "vmess": 8
   },
