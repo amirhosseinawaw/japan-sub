@@ -59,7 +59,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sub.txt sub_plain.txt sub_all.txt sub_kr.txt sub_de.txt \
                   sub_nl.txt sub_sg.txt sub_fi.txt clash.yaml singbox.json \
-                  singbox_tun.json singbox_tun_jp.json singbox_tun_kr.json \
+                  singbox_tun.json singbox_tun_jp.json \
                   singbox_tun_de.json singbox_tun_nl.json singbox_tun_sg.json \
                   singbox_tun_fi.json \
                   stats.json history.json
