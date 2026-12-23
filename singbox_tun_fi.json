@@ -39,16 +39,16 @@
    "tag": "PROXY",
    "outbounds": [
     "AUTO",
-    "🇫🇮 FI-01 | ss | 536ms | 10Mbps | ★★",
-    "🇫🇮 FI-02 | vmess | 671ms | ★★",
-    "🇫🇮 FI-03 | vless | 668ms | ★★",
-    "🇫🇮 FI-04 | vmess | 681ms | ★★",
-    "🇫🇮 FI-05 | vmess | 753ms | ★★",
-    "🇫🇮 FI-06 | vmess | 699ms | ★★",
-    "🇫🇮 FI-07 | vless | 720ms | ★★",
-    "🇫🇮 FI-08 | vless | 721ms | ★",
-    "🇫🇮 FI-09 | vless | 733ms | ★",
-    "🇫🇮 FI-10 | vmess | 887ms | ★★"
+    "🇫🇮 FI-01 | ss | 353ms | 14Mbps | ★★",
+    "🇫🇮 FI-02 | ss | 348ms | 14Mbps | ★★",
+    "🇫🇮 FI-03 | vmess | 452ms | 14Mbps | ★★",
+    "🇫🇮 FI-04 | vmess | 464ms | 14Mbps | ★★",
+    "🇫🇮 FI-05 | vmess | 465ms | 14Mbps | ★★",
+    "🇫🇮 FI-06 | vmess | 471ms | 13Mbps | ★★",
+    "🇫🇮 FI-07 | vless | 501ms | 12Mbps | ★★",
+    "🇫🇮 FI-08 | vless | 498ms | ★★",
+    "🇫🇮 FI-09 | vmess | 489ms | 13Mbps | ★★",
+    "🇫🇮 FI-10 | vless | 493ms | 13Mbps | ★★"
    ],
    "default": "AUTO"
   },
@@ -56,23 +56,23 @@
    "type": "urltest",
    "tag": "AUTO",
    "outbounds": [
-    "🇫🇮 FI-01 | ss | 536ms | 10Mbps | ★★",
-    "🇫🇮 FI-02 | vmess | 671ms | ★★",
-    "🇫🇮 FI-03 | vless | 668ms | ★★",
-    "🇫🇮 FI-04 | vmess | 681ms | ★★",
-    "🇫🇮 FI-05 | vmess | 753ms | ★★",
-    "🇫🇮 FI-06 | vmess | 699ms | ★★",
-    "🇫🇮 FI-07 | vless | 720ms | ★★",
-    "🇫🇮 FI-08 | vless | 721ms | ★",
-    "🇫🇮 FI-09 | vless | 733ms | ★",
-    "🇫🇮 FI-10 | vmess | 887ms | ★★"
+    "🇫🇮 FI-01 | ss | 353ms | 14Mbps | ★★",
+    "🇫🇮 FI-02 | ss | 348ms | 14Mbps | ★★",
+    "🇫🇮 FI-03 | vmess | 452ms | 14Mbps | ★★",
+    "🇫🇮 FI-04 | vmess | 464ms | 14Mbps | ★★",
+    "🇫🇮 FI-05 | vmess | 465ms | 14Mbps | ★★",
+    "🇫🇮 FI-06 | vmess | 471ms | 13Mbps | ★★",
+    "🇫🇮 FI-07 | vless | 501ms | 12Mbps | ★★",
+    "🇫🇮 FI-08 | vless | 498ms | ★★",
+    "🇫🇮 FI-09 | vmess | 489ms | 13Mbps | ★★",
+    "🇫🇮 FI-10 | vless | 493ms | 13Mbps | ★★"
    ],
    "url": "https://www.gstatic.com/generate_204",
    "interval": "1m",
    "tolerance": 50
   },
   {
-   "tag": "🇫🇮 FI-01 | ss | 536ms | 10Mbps | ★★",
+   "tag": "🇫🇮 FI-01 | ss | 353ms | 14Mbps | ★★",
    "server": "107.149.35.18",
    "server_port": 19999,
    "type": "shadowsocks",
@@ -81,71 +81,16 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-02 | vmess | 671ms | ★★",
-   "server": "107.149.35.17",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
+   "tag": "🇫🇮 FI-02 | ss | 348ms | 14Mbps | ★★",
+   "server": "107.149.35.18",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-03 | vless | 668ms | ★★",
-   "server": "107.149.35.16",
-   "server_port": 52014,
-   "type": "vless",
-   "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-   "flow": "xtls-rprx-vision",
-   "tls": {
-    "enabled": true,
-    "server_name": "cloudflare.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-     "short_id": "d4b7e8c1a9f2b3e5"
-    }
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-04 | vmess | 681ms | ★★",
-   "server": "107.149.35.17",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-05 | vmess | 753ms | ★★",
-   "server": "107.149.35.15",
-   "server_port": 11371,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-06 | vmess | 699ms | ★★",
+   "tag": "🇫🇮 FI-03 | vmess | 452ms | 14Mbps | ★★",
    "server": "107.149.35.6",
    "server_port": 11371,
    "type": "vmess",
@@ -159,7 +104,49 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-07 | vless | 720ms | ★★",
+   "tag": "🇫🇮 FI-04 | vmess | 464ms | 14Mbps | ★★",
+   "server": "107.149.35.17",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-05 | vmess | 465ms | 14Mbps | ★★",
+   "server": "107.149.35.6",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-06 | vmess | 471ms | 13Mbps | ★★",
+   "server": "107.149.35.15",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-07 | vless | 501ms | 12Mbps | ★★",
    "server": "77.83.247.149",
    "server_port": 443,
    "type": "vless",
@@ -181,7 +168,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-08 | vless | 721ms | ★",
+   "tag": "🇫🇮 FI-08 | vless | 498ms | ★★",
    "server": "77.83.247.149",
    "server_port": 443,
    "type": "vless",
@@ -203,29 +190,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-09 | vless | 733ms | ★",
-   "server": "77.83.247.149",
-   "server_port": 443,
-   "type": "vless",
-   "uuid": "22ddd10f-c3c9-5f31-a315-1b8928b4a38c",
-   "flow": "xtls-rprx-vision",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.cloudflare.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
-     "short_id": "1b430b2d"
-    }
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-10 | vmess | 887ms | ★★",
+   "tag": "🇫🇮 FI-09 | vmess | 489ms | 13Mbps | ★★",
    "server": "leviko-fi1385.shopingggg.ir",
    "server_port": 11371,
    "type": "vmess",
@@ -235,6 +200,28 @@
    "tls": {
     "enabled": true,
     "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-10 | vless | 493ms | 13Mbps | ★★",
+   "server": "77.83.247.149",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "22ddd10f-c3c9-5f31-a315-1b8928b4a38c",
+   "flow": "xtls-rprx-vision",
+   "tls": {
+    "enabled": true,
+    "server_name": "www.cloudflare.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
+     "short_id": "1b430b2d"
+    }
    },
    "domain_resolver": "dns-local"
   },
@@ -255,19 +242,6 @@
    {
     "protocol": "dns",
     "action": "hijack-dns"
-   },
-   {
-    "protocol": "stun",
-    "outbound": "block"
-   },
-   {
-    "network": "udp",
-    "port": [
-     3478,
-     5349,
-     19302
-    ],
-    "outbound": "block"
    },
    {
     "ip_is_private": true,
