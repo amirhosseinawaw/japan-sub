@@ -39,23 +39,26 @@
    "tag": "PROXY",
    "outbounds": [
     "AUTO",
-    "🇯🇵 JP-01 | trojan | 660ms | 9Mbps | ★★",
-    "🇯🇵 JP-02 | vmess | 646ms | 9Mbps | ★★",
-    "🇯🇵 JP-03 | vmess | 663ms | 8Mbps | ★★",
-    "🇯🇵 JP-04 | vmess | 666ms | 6Mbps | ★★",
-    "🇯🇵 JP-05 | vless | 677ms | 9Mbps | ★★",
-    "🇯🇵 JP-06 | vmess | 678ms | 9Mbps | ★★",
-    "🇯🇵 JP-07 | trojan | 702ms | 9Mbps | ★★",
-    "🇯🇵 JP-08 | trojan | 650ms | 9Mbps | ★★",
-    "🇯🇵 JP-09 | trojan | 698ms | 9Mbps | ★★",
-    "🇯🇵 JP-10 | vmess | 671ms | 8Mbps | ★",
-    "🇯🇵 JP-11 | vmess | 696ms | ★★",
-    "🇯🇵 JP-12 | vmess | 683ms | ★",
-    "🇯🇵 JP-13 | vless | 820ms | 3Mbps | ★★★",
-    "🇯🇵 JP-14 | vless | 878ms | 8Mbps | ★★★",
-    "🇯🇵 JP-15 | vless | 798ms | 0Mbps | ★",
-    "🇯🇵 JP-16 | vless | 1070ms | 9Mbps | ★★",
-    "🇯🇵 JP-17 | vless | 2010ms | 5Mbps | ★★"
+    "🇯🇵 JP-01 | trojan | 431ms | 15Mbps | ★★",
+    "🇯🇵 JP-02 | vless | 425ms | 14Mbps | ★★",
+    "🇯🇵 JP-03 | vmess | 417ms | 8Mbps | ★★",
+    "🇯🇵 JP-04 | vmess | 418ms | 8Mbps | ★★",
+    "🇯🇵 JP-05 | vmess | 421ms | 9Mbps | ★★",
+    "🇯🇵 JP-06 | trojan | 467ms | 15Mbps | ★★",
+    "🇯🇵 JP-07 | vmess | 422ms | 8Mbps | ★★",
+    "🇯🇵 JP-08 | vmess | 420ms | 9Mbps | ★★",
+    "🇯🇵 JP-09 | trojan | 462ms | 15Mbps | ★★",
+    "🇯🇵 JP-10 | trojan | 477ms | 15Mbps | ★★",
+    "🇯🇵 JP-11 | vmess | 444ms | ★★",
+    "🇯🇵 JP-12 | vless | 521ms | 14Mbps | ★★★",
+    "🇯🇵 JP-13 | vless | 681ms | ★★★",
+    "🇯🇵 JP-14 | vless | 516ms | 14Mbps | ★★★",
+    "🇯🇵 JP-15 | vless | 524ms | 14Mbps | ★★",
+    "🇯🇵 JP-16 | vmess | 454ms | 14Mbps | ★★",
+    "🇯🇵 JP-17 | vless | 440ms | 7Mbps | ★",
+    "🇯🇵 JP-18 | vless | 542ms | 5Mbps | ★★★",
+    "🇯🇵 JP-19 | ss | 713ms | ★",
+    "🇯🇵 JP-20 | ss | 3878ms | ★★"
    ],
    "default": "AUTO"
   },
@@ -63,29 +66,33 @@
    "type": "urltest",
    "tag": "AUTO",
    "outbounds": [
-    "🇯🇵 JP-01 | trojan | 660ms | 9Mbps | ★★",
-    "🇯🇵 JP-02 | vmess | 646ms | 9Mbps | ★★",
-    "🇯🇵 JP-03 | vmess | 663ms | 8Mbps | ★★",
-    "🇯🇵 JP-04 | vmess | 666ms | 6Mbps | ★★",
-    "🇯🇵 JP-05 | vless | 677ms | 9Mbps | ★★",
-    "🇯🇵 JP-06 | vmess | 678ms | 9Mbps | ★★",
-    "🇯🇵 JP-07 | trojan | 702ms | 9Mbps | ★★",
-    "🇯🇵 JP-08 | trojan | 650ms | 9Mbps | ★★",
-    "🇯🇵 JP-09 | trojan | 698ms | 9Mbps | ★★",
-    "🇯🇵 JP-10 | vmess | 671ms | 8Mbps | ★",
-    "🇯🇵 JP-11 | vmess | 696ms | ★★",
-    "🇯🇵 JP-12 | vmess | 683ms | ★",
-    "🇯🇵 JP-13 | vless | 820ms | 3Mbps | ★★★",
-    "🇯🇵 JP-14 | vless | 878ms | 8Mbps | ★★★",
-    "🇯🇵 JP-15 | vless | 798ms | 0Mbps | ★",
-    "🇯🇵 JP-16 | vless | 1070ms | 9Mbps | ★★",
-    "🇯🇵 JP-17 | vless | 2010ms | 5Mbps | ★★"
+    "🇯🇵 JP-01 | trojan | 431ms | 15Mbps | ★★",
+    "🇯🇵 JP-02 | vless | 425ms | 14Mbps | ★★",
+    "🇯🇵 JP-03 | vmess | 417ms | 8Mbps | ★★",
+    "🇯🇵 JP-04 | vmess | 418ms | 8Mbps | ★★",
+    "🇯🇵 JP-05 | vmess | 421ms | 9Mbps | ★★",
+    "🇯🇵 JP-06 | trojan | 467ms | 15Mbps | ★★",
+    "🇯🇵 JP-07 | vmess | 422ms | 8Mbps | ★★",
+    "🇯🇵 JP-08 | vmess | 420ms | 9Mbps | ★★",
+    "🇯🇵 JP-09 | trojan | 462ms | 15Mbps | ★★",
+    "🇯🇵 JP-10 | trojan | 477ms | 15Mbps | ★★",
+    "🇯🇵 JP-11 | vmess | 444ms | ★★",
+    "🇯🇵 JP-12 | vless | 521ms | 14Mbps | ★★★",
+    "🇯🇵 JP-13 | vless | 681ms | ★★★",
+    "🇯🇵 JP-14 | vless | 516ms | 14Mbps | ★★★",
+    "🇯🇵 JP-15 | vless | 524ms | 14Mbps | ★★",
+    "🇯🇵 JP-16 | vmess | 454ms | 14Mbps | ★★",
+    "🇯🇵 JP-17 | vless | 440ms | 7Mbps | ★",
+    "🇯🇵 JP-18 | vless | 542ms | 5Mbps | ★★★",
+    "🇯🇵 JP-19 | ss | 713ms | ★",
+    "🇯🇵 JP-20 | ss | 3878ms | ★★"
    ],
    "url": "https://www.gstatic.com/generate_204",
-   "interval": "5m"
+   "interval": "1m",
+   "tolerance": 50
   },
   {
-   "tag": "🇯🇵 JP-01 | trojan | 660ms | 9Mbps | ★★",
+   "tag": "🇯🇵 JP-01 | trojan | 431ms | 15Mbps | ★★",
    "server": "94.177.131.173",
    "server_port": 443,
    "type": "trojan",
@@ -97,49 +104,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇯🇵 JP-02 | vmess | 646ms | 9Mbps | ★★",
-   "server": "168.110.63.247",
-   "server_port": 8081,
-   "type": "vmess",
-   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/vless"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-03 | vmess | 663ms | 8Mbps | ★★",
-   "server": "168.110.63.247",
-   "server_port": 8081,
-   "type": "vmess",
-   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/vless"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-04 | vmess | 666ms | 6Mbps | ★★",
-   "server": "168.110.63.247",
-   "server_port": 8081,
-   "type": "vmess",
-   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/vless"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-05 | vless | 677ms | 9Mbps | ★★",
+   "tag": "🇯🇵 JP-02 | vless | 425ms | 14Mbps | ★★",
    "server": "31.76.91.98",
    "server_port": 443,
    "type": "vless",
@@ -161,7 +126,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇯🇵 JP-06 | vmess | 678ms | 9Mbps | ★★",
+   "tag": "🇯🇵 JP-03 | vmess | 417ms | 8Mbps | ★★",
    "server": "168.110.63.247",
    "server_port": 8081,
    "type": "vmess",
@@ -178,7 +143,92 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇯🇵 JP-07 | trojan | 702ms | 9Mbps | ★★",
+   "tag": "🇯🇵 JP-04 | vmess | 418ms | 8Mbps | ★★",
+   "server": "168.110.63.247",
+   "server_port": 8081,
+   "type": "vmess",
+   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
+   "security": "auto",
+   "alter_id": 0,
+   "transport": {
+    "type": "ws",
+    "path": "/vless"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-05 | vmess | 421ms | 9Mbps | ★★",
+   "server": "168.110.63.247",
+   "server_port": 8081,
+   "type": "vmess",
+   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
+   "security": "auto",
+   "alter_id": 0,
+   "transport": {
+    "type": "ws",
+    "path": "/vless"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-06 | trojan | 467ms | 15Mbps | ★★",
+   "server": "logical-kodiak.otter826.click",
+   "server_port": 443,
+   "type": "trojan",
+   "password": "UX82473651",
+   "tls": {
+    "enabled": true,
+    "server_name": "logical-kodiak.otter826.click",
+    "insecure": true
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-07 | vmess | 422ms | 8Mbps | ★★",
+   "server": "168.110.63.247",
+   "server_port": 8081,
+   "type": "vmess",
+   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
+   "security": "auto",
+   "alter_id": 0,
+   "transport": {
+    "type": "ws",
+    "path": "/vless"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-08 | vmess | 420ms | 9Mbps | ★★",
+   "server": "168.110.63.247",
+   "server_port": 8081,
+   "type": "vmess",
+   "uuid": "c3bde296-8e44-4b8c-a325-577d5b3cc7c8",
+   "security": "auto",
+   "alter_id": 0,
+   "transport": {
+    "type": "ws",
+    "path": "/vless",
+    "headers": {
+     "Host": "168.110.63.247"
+    }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-09 | trojan | 462ms | 15Mbps | ★★",
+   "server": "logical-kodiak.otter826.click",
+   "server_port": 443,
+   "type": "trojan",
+   "password": "UX82473651",
+   "tls": {
+    "enabled": true,
+    "server_name": "logical-kodiak.otter826.click",
+    "insecure": true
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-10 | trojan | 477ms | 15Mbps | ★★",
    "server": "logical-kodiak.otter826.click",
    "server_port": 443,
    "type": "trojan",
@@ -190,33 +240,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇯🇵 JP-08 | trojan | 650ms | 9Mbps | ★★",
-   "server": "logical-kodiak.otter826.click",
-   "server_port": 443,
-   "type": "trojan",
-   "password": "UX82473651",
-   "tls": {
-    "enabled": true,
-    "server_name": "logical-kodiak.otter826.click",
-    "insecure": true
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-09 | trojan | 698ms | 9Mbps | ★★",
-   "server": "logical-kodiak.otter826.click",
-   "server_port": 443,
-   "type": "trojan",
-   "password": "UX82473651",
-   "tls": {
-    "enabled": true,
-    "server_name": "logical-kodiak.otter826.click",
-    "insecure": true
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-10 | vmess | 671ms | 8Mbps | ★",
+   "tag": "🇯🇵 JP-11 | vmess | 444ms | ★★",
    "server": "172.111.146.64",
    "server_port": 80,
    "type": "vmess",
@@ -225,118 +249,15 @@
    "alter_id": 0,
    "transport": {
     "type": "ws",
-    "path": "/vmess/"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-11 | vmess | 696ms | ★★",
-   "server": "172.111.146.64",
-   "server_port": 80,
-   "type": "vmess",
-   "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/vmess/"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-12 | vmess | 683ms | ★",
-   "server": "172.111.146.64",
-   "server_port": 80,
-   "type": "vmess",
-   "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/vmess/"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-13 | vless | 820ms | 3Mbps | ★★★",
-   "server": "45.76.100.165",
-   "server_port": 443,
-   "type": "vless",
-   "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
-   "tls": {
-    "enabled": true,
-    "server_name": "itunes.apple.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
-     "short_id": "9dde1fdb"
-    }
-   },
-   "transport": {
-    "type": "ws",
-    "path": "/ws",
+    "path": "/vmess/",
     "headers": {
-     "Host": "itunes.apple.com"
+     "Host": "172.111.146.64"
     }
    },
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇯🇵 JP-14 | vless | 878ms | 8Mbps | ★★★",
-   "server": "139.162.91.137",
-   "server_port": 443,
-   "type": "vless",
-   "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
-   "tls": {
-    "enabled": true,
-    "server_name": "itunes.apple.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
-     "short_id": "0c0c806b"
-    }
-   },
-   "transport": {
-    "type": "ws",
-    "path": "/ws",
-    "headers": {
-     "Host": "itunes.apple.com"
-    }
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-15 | vless | 798ms | 0Mbps | ★",
-   "server": "23.175.24.78",
-   "server_port": 443,
-   "type": "vless",
-   "uuid": "a725456f-d38d-40f7-933b-eb477a25731e",
-   "flow": "xtls-rprx-vision",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.apple.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "random"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "eVUpB5rJx11qjmAWU64bcWY5Jn0JSpd9UWZTDwpGAlE",
-     "short_id": "24a3286fe092a0c5"
-    }
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇯🇵 JP-16 | vless | 1070ms | 9Mbps | ★★",
+   "tag": "🇯🇵 JP-12 | vless | 521ms | 14Mbps | ★★★",
    "server": "139.162.91.209",
    "server_port": 443,
    "type": "vless",
@@ -364,7 +285,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇯🇵 JP-17 | vless | 2010ms | 5Mbps | ★★",
+   "tag": "🇯🇵 JP-13 | vless | 681ms | ★★★",
    "server": "172.105.197.24",
    "server_port": 443,
    "type": "vless",
@@ -389,6 +310,144 @@
      "Host": "itunes.apple.com"
     }
    },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-14 | vless | 516ms | 14Mbps | ★★★",
+   "server": "139.162.91.137",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
+   "tls": {
+    "enabled": true,
+    "server_name": "itunes.apple.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
+     "short_id": "0c0c806b"
+    }
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/ws",
+    "headers": {
+     "Host": "itunes.apple.com"
+    }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-15 | vless | 524ms | 14Mbps | ★★",
+   "server": "139.162.91.182",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "b4ec7f6b-b41e-4018-9f76-19204e138db9",
+   "tls": {
+    "enabled": true,
+    "server_name": "itunes.apple.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU",
+     "short_id": "db1a5f5e"
+    }
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/ws",
+    "headers": {
+     "Host": "itunes.apple.com"
+    }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-16 | vmess | 454ms | 14Mbps | ★★",
+   "server": "172.111.146.64",
+   "server_port": 80,
+   "type": "vmess",
+   "uuid": "05b8c783-7f59-47f9-9923-06a465679f6a",
+   "security": "auto",
+   "alter_id": 0,
+   "transport": {
+    "type": "ws",
+    "path": "/vmess/"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-17 | vless | 440ms | 7Mbps | ★",
+   "server": "103.137.215.121",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "7d68db13-75fc-4b2f-a2c6-e4923dc3d308",
+   "flow": "xtls-rprx-vision",
+   "tls": {
+    "enabled": true,
+    "server_name": "www.apple.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA",
+     "short_id": "9de0781494911ff3"
+    }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-18 | vless | 542ms | 5Mbps | ★★★",
+   "server": "45.76.100.165",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+   "tls": {
+    "enabled": true,
+    "server_name": "itunes.apple.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
+     "short_id": "9dde1fdb"
+    }
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/ws",
+    "headers": {
+     "Host": "itunes.apple.com"
+    }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-19 | ss | 713ms | ★",
+   "server": "8.216.14.14",
+   "server_port": 5555,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "123456",
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇯🇵 JP-20 | ss | 3878ms | ★★",
+   "server": "8.211.174.60",
+   "server_port": 5555,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "123456",
    "domain_resolver": "dns-local"
   },
   {
