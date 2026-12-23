@@ -26,7 +26,6 @@
 | 🇫🇮 فنلاند | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_fi.txt` |
 | 🧩 Clash / Mihomo | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/clash.yaml` |
 | 📦 sing-box | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox.json` |
-| 🛡️ ضد نشت TUN (همه کشورها) | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox_tun.json` |
 
 ### چطور اضافه کنم؟
 
