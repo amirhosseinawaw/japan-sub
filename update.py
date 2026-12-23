@@ -883,7 +883,7 @@ def write_outputs(final, history, stats):
                 {"type": "selector", "tag": "PROXY",
                  "outbounds": ["AUTO"] + tags, "default": "AUTO"},
                 {"type": "urltest", "tag": "AUTO", "outbounds": tags,
-                 "url": TEST_URL, "interval": "5m"},
+                 "url": TEST_URL, "interval": "1m", "tolerance": 50},
             ] + outbounds,
             "route": {"final": "PROXY", "auto_detect_interface": True},
         }
@@ -928,7 +928,7 @@ def write_outputs(final, history, stats):
                 {"type": "selector", "tag": "PROXY",
                  "outbounds": ["AUTO"] + tg, "default": "AUTO"},
                 {"type": "urltest", "tag": "AUTO", "outbounds": tg,
-                 "url": TEST_URL, "interval": "5m"},
+                 "url": TEST_URL, "interval": "1m", "tolerance": 50},
             ] + obs + [
                 {"type": "direct", "tag": "direct"},
                 {"type": "block", "tag": "block"},
@@ -1045,6 +1045,26 @@ def main():
                 break
         final[code] = picked
     final = verify_final_countries(final)
+    if did_real:
+        # Second verification: finalists must pass the real test twice.
+        # Free public servers die fast; one pass in the runner does not
+        # mean the server still works minutes later for Amir.
+        all_final = [d for rows in final.values() for d in rows]
+        first_ms = {id(d): d.get("real_ms") for d in all_final}
+        log(f"re-testing {len(all_final)} finalists ...")
+        real_test(all_final)
+        for code, (_, cap, _) in COUNTRIES.items():
+            rows = final.get(code, [])
+            twice = [d for d in rows if d.get("real_ms")]
+            log(f"finalist retest {code}: {len(twice)}/{len(rows)} passed twice")
+            if len(twice) >= 5:
+                for d in twice:
+                    d["real_ms"] = int((first_ms[id(d)] + d["real_ms"]) / 2) \
+                        if first_ms[id(d)] else d["real_ms"]
+                final[code] = twice
+            else:
+                for d in rows:
+                    d["real_ms"] = first_ms[id(d)]
     for code, (_, cap, _) in COUNTRIES.items():
         final[code] = final.get(code, [])[:cap]
 
