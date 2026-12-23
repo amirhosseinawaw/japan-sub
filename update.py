@@ -422,9 +422,12 @@ def _tls_block(server_name, insecure=False, fingerprint="", reality=None,
         tls["insecure"] = True
     if alpn:
         tls["alpn"] = [a for a in alpn.split(",") if a]
-    if reality and not fingerprint:
+    if reality and fingerprint not in ("chrome", "firefox", "safari",
+                                       "edge", "ios", "android", "qq",
+                                       "random", "randomized"):
         fingerprint = "chrome"  # sing-box requires uTLS for reality
-    if fingerprint:
+    if fingerprint in ("chrome", "firefox", "safari", "edge", "ios",
+                       "android", "qq", "random", "randomized"):
         tls["utls"] = {"enabled": True, "fingerprint": fingerprint}
     if reality:
         tls["reality"] = {"enabled": True,
@@ -836,10 +839,15 @@ def write_outputs(final, history, stats):
         all_names = [p["name"] for p in proxies]
         clash = {
             "mixed-port": 7890, "allow-lan": False, "mode": "rule",
-            "log-level": "info",
+            "log-level": "info", "ipv6": False,
+            "tun": {"enable": True, "stack": "system", "auto-route": True,
+                    "auto-detect-interface": True, "strict-route": True,
+                    "dns-hijack": ["any:53"]},
             "dns": {"enable": True, "enhanced-mode": "fake-ip",
+                    "ipv6": False, "respect-rules": True,
                     "nameserver": ["https://dns.google/dns-query",
-                                   "https://cloudflare-dns.com/dns-query"]},
+                                   "https://cloudflare-dns.com/dns-query"],
+                    "proxy-server-nameserver": ["https://dns.google/dns-query"]},
             "proxies": proxies,
             "proxy-groups": [
                 {"name": "AUTO", "type": "url-test", "proxies": all_names,
@@ -881,6 +889,68 @@ def write_outputs(final, history, stats):
         }
         with open(os.path.join(OUT_DIR, "singbox.json"), "w") as f:
             json.dump(singbox, f, ensure_ascii=False, indent=1)
+
+    # Anti-leak TUN configs: import into Karing / sing-box clients.
+    # TUN captures every app (WebRTC included), DNS resolves inside the
+    # tunnel, IPv6 is off, and if the proxy dies traffic stops instead
+    # of leaking (kill-switch behaviour).
+    def write_tun(fname, rows):
+        obs, tg = [], []
+        for d, name, _ in rows:
+            ob = singbox_outbound(d, name)
+            if ob:
+                ob["domain_resolver"] = "dns-local"
+                obs.append(ob)
+                tg.append(name)
+        if not tg:
+            return
+        cfg = {
+            "log": {"level": "info", "timestamp": True},
+            "dns": {
+                "servers": [
+                    {"type": "https", "tag": "dns-remote",
+                     "server": "1.1.1.1", "detour": "PROXY"},
+                    {"type": "local", "tag": "dns-local"},
+                ],
+                "final": "dns-remote",
+                "strategy": "ipv4_only",
+            },
+            "inbounds": [{
+                "type": "tun", "tag": "tun-in",
+                "interface_name": "zargari-tun",
+                "address": ["172.19.0.1/30"],
+                "mtu": 9000,
+                "auto_route": True,
+                "strict_route": True,
+                "stack": "system",
+            }],
+            "outbounds": [
+                {"type": "selector", "tag": "PROXY",
+                 "outbounds": ["AUTO"] + tg, "default": "AUTO"},
+                {"type": "urltest", "tag": "AUTO", "outbounds": tg,
+                 "url": TEST_URL, "interval": "5m"},
+            ] + obs + [
+                {"type": "direct", "tag": "direct"},
+                {"type": "block", "tag": "block"},
+            ],
+            "route": {
+                "rules": [
+                    {"action": "sniff"},
+                    {"protocol": "dns", "action": "hijack-dns"},
+                    {"ip_is_private": True, "outbound": "direct"},
+                ],
+                "final": "PROXY",
+                "auto_detect_interface": True,
+                "default_domain_resolver": "dns-local",
+            },
+            "experimental": {"cache_file": {"enabled": True}},
+        }
+        with open(os.path.join(OUT_DIR, fname), "w") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=1)
+
+    write_tun("singbox_tun.json", all_rows)
+    for code in COUNTRIES:
+        write_tun(f"singbox_tun_{code.lower()}.json", named[code])
 
     with open(os.path.join(OUT_DIR, "stats.json"), "w") as f:
         json.dump(stats, f, ensure_ascii=False, indent=1)
