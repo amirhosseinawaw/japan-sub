@@ -937,6 +937,9 @@ def write_outputs(final, history, stats):
                 "rules": [
                     {"action": "sniff"},
                     {"protocol": "dns", "action": "hijack-dns"},
+                    {"protocol": "stun", "outbound": "block"},
+                    {"network": "udp", "port": [3478, 5349, 19302],
+                     "outbound": "block"},
                     {"ip_is_private": True, "outbound": "direct"},
                 ],
                 "final": "PROXY",
