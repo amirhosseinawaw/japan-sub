@@ -70,6 +70,9 @@ SOURCES = [
     "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/config.txt",
     "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub1.txt",
     "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt",
+    "https://raw.githubusercontent.com/mheidari98/.proxy/main/all",
+    "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+    "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
 ]
 
 # Public Telegram channels whose recent posts are scanned through
@@ -112,13 +115,17 @@ TELEGRAM_PAGES = 3  # preview pages per channel (newest first)
 
 # country -> (flag, final cap, real-test candidates)
 COUNTRIES = {
-    "JP": ("🇯🇵", 40, 90),
-    "KR": ("🇰🇷", 30, 100),
-    "DE": ("🇩🇪", 20, 40),
-    "NL": ("🇳🇱", 20, 40),
-    "SG": ("🇸🇬", 20, 40),
-    "FI": ("🇫🇮", 20, 40),
+    "JP": ("🇯🇵", 30, 200),
+    "KR": ("🇰🇷", 25, 200),
+    "DE": ("🇩🇪", 15, 90),
+    "NL": ("🇳🇱", 15, 90),
+    "SG": ("🇸🇬", 15, 90),
+    "FI": ("🇫🇮", 15, 90),
 }
+# Quality gates: a shorter fast list beats a long slow one.
+MAX_TCP_MS = 700    # drop candidates whose bare TCP connect is slower
+MAX_REAL_MS = 450   # proven servers slower than this stay out ...
+RELAXED_REAL_MS = 650  # ... unless a country would end up nearly empty
 LABEL_RE = {
     "JP": re.compile(r"🇯🇵|japan|tokyo|osaka|nagoya|fukuoka|sapporo|yokohama|(?<![a-z])jp(?![a-z])|日本|ژاپن", re.I),
     "KR": re.compile(r"🇰🇷|south korea|korea|seoul|busan|incheon|(?<![a-z])kr(?![a-z])|대한민국|한국|کره جنوبی|سئول", re.I),
@@ -771,9 +778,32 @@ def stars(ok_count):
     return ""
 
 
+def proto_bonus(d):
+    """Modern, censorship-resistant protocols rank higher: they are
+    far more likely to actually connect from Iran than plain
+    ss/vmess, whatever the runner-side latency says."""
+    proto, p = d["proto"], d.get("params", {})
+    if proto == "vless":
+        sec = (p.get("security") or "none").lower()
+        if sec == "reality":
+            return 70
+        if sec == "tls":
+            return 50
+        return 25
+    if proto in ("hysteria2", "hy2"):
+        return 50
+    if proto == "tuic":
+        return 35
+    if proto == "trojan":
+        return 15
+    if proto == "vmess":
+        return 0
+    return -15  # ss
+
+
 def score(d, history):
     ms = d.get("real_ms") or d.get("tcp_ms") or 9999
-    s = 1000.0 / (1 + ms / 120.0)
+    s = 1000.0 / (1 + ms / 80.0) + proto_bonus(d)
     if d.get("mbps"):
         s += min(35.0, d["mbps"] * 1.2)
     s += min(25.0, history.get(d["key"], {}).get("ok", 0) * 2.5)
@@ -840,9 +870,6 @@ def write_outputs(final, history, stats):
         clash = {
             "mixed-port": 7890, "allow-lan": False, "mode": "rule",
             "log-level": "info", "ipv6": False,
-            "tun": {"enable": True, "stack": "system", "auto-route": True,
-                    "auto-detect-interface": True, "strict-route": True,
-                    "dns-hijack": ["any:53"]},
             "dns": {"enable": True, "enhanced-mode": "fake-ip",
                     "ipv6": False, "respect-rules": True,
                     "nameserver": ["https://dns.google/dns-query",
@@ -890,70 +917,6 @@ def write_outputs(final, history, stats):
         with open(os.path.join(OUT_DIR, "singbox.json"), "w") as f:
             json.dump(singbox, f, ensure_ascii=False, indent=1)
 
-    # Anti-leak TUN configs: import into Karing / sing-box clients.
-    # TUN captures every app (WebRTC included), DNS resolves inside the
-    # tunnel, IPv6 is off, and if the proxy dies traffic stops instead
-    # of leaking (kill-switch behaviour).
-    def write_tun(fname, rows):
-        obs, tg = [], []
-        for d, name, _ in rows:
-            ob = singbox_outbound(d, name)
-            if ob:
-                ob["domain_resolver"] = "dns-local"
-                obs.append(ob)
-                tg.append(name)
-        if not tg:
-            return
-        cfg = {
-            "log": {"level": "info", "timestamp": True},
-            "dns": {
-                "servers": [
-                    {"type": "https", "tag": "dns-remote",
-                     "server": "1.1.1.1", "detour": "PROXY"},
-                    {"type": "local", "tag": "dns-local"},
-                ],
-                "final": "dns-remote",
-                "strategy": "ipv4_only",
-            },
-            "inbounds": [{
-                "type": "tun", "tag": "tun-in",
-                "interface_name": "zargari-tun",
-                "address": ["172.19.0.1/30"],
-                "mtu": 9000,
-                "auto_route": True,
-                "strict_route": True,
-                "stack": "system",
-            }],
-            "outbounds": [
-                {"type": "selector", "tag": "PROXY",
-                 "outbounds": ["AUTO"] + tg, "default": "AUTO"},
-                {"type": "urltest", "tag": "AUTO", "outbounds": tg,
-                 "url": TEST_URL, "interval": "1m", "tolerance": 50},
-            ] + obs + [
-                {"type": "direct", "tag": "direct"},
-                {"type": "block", "tag": "block"},
-            ],
-            "route": {
-                "rules": [
-                    {"action": "sniff"},
-                    {"protocol": "dns", "action": "hijack-dns"},
-                    {"ip_is_private": True, "outbound": "direct"},
-                ],
-                "final": "PROXY",
-                "auto_detect_interface": True,
-                "default_domain_resolver": "dns-local",
-            },
-            "experimental": {"cache_file": {"enabled": True}},
-        }
-        with open(os.path.join(OUT_DIR, fname), "w") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=1)
-
-    write_tun("singbox_tun.json", all_rows)
-    for code in COUNTRIES:
-        if code == "KR":  # Amir asked to remove the Korea TUN config
-            continue
-        write_tun(f"singbox_tun_{code.lower()}.json", named[code])
-
     with open(os.path.join(OUT_DIR, "stats.json"), "w") as f:
         json.dump(stats, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT_DIR, "history.json"), "w") as f:
@@ -980,8 +943,10 @@ def main():
     to_test = []
     for code, (_, cap, test_n) in COUNTRIES.items():
         rows = [d for d in reachable if d["country"] == code]
-        rows.sort(key=lambda d: (d["tcp_ms"] is None,
-                                 d["tcp_ms"] or 9999,
+        rows = [d for d in rows
+                if d["tcp_ms"] is None or d["tcp_ms"] <= MAX_TCP_MS]
+        rows.sort(key=lambda d: (-proto_bonus(d),
+                                 d["tcp_ms"] if d["tcp_ms"] else 250,
                                  -history.get(d["key"], {}).get("ok", 0)))
         to_test.extend(rows[:test_n])
     log(f"real-testing {len(to_test)} candidates ...")
@@ -1027,6 +992,12 @@ def main():
         rows = [d for d in reachable if d["country"] == code]
         if did_real:
             proven = [d for d in rows if d.get("real_ms")]
+            fast = [d for d in proven if d["real_ms"] <= MAX_REAL_MS]
+            if len(fast) >= 5:
+                proven = fast  # slow proven servers stay out entirely
+            else:
+                proven = [d for d in proven
+                          if d["real_ms"] <= RELAXED_REAL_MS] or proven
             # proven servers first; fill with TCP-only only if scarce
             rows = proven if len(proven) >= min(cap, 10) else \
                 proven + [d for d in rows if d not in proven
