@@ -1,0 +1,328 @@
+{
+ "log": {
+  "level": "info",
+  "timestamp": true
+ },
+ "dns": {
+  "servers": [
+   {
+    "type": "https",
+    "tag": "dns-remote",
+    "server": "1.1.1.1",
+    "detour": "PROXY"
+   },
+   {
+    "type": "local",
+    "tag": "dns-local"
+   }
+  ],
+  "final": "dns-remote",
+  "strategy": "ipv4_only"
+ },
+ "inbounds": [
+  {
+   "type": "tun",
+   "tag": "tun-in",
+   "interface_name": "zargari-tun",
+   "address": [
+    "172.19.0.1/30"
+   ],
+   "mtu": 9000,
+   "auto_route": true,
+   "strict_route": true,
+   "stack": "system"
+  }
+ ],
+ "outbounds": [
+  {
+   "type": "selector",
+   "tag": "PROXY",
+   "outbounds": [
+    "AUTO",
+    "🇰🇷 KR-01 | ss | 654ms | 8Mbps | ★",
+    "🇰🇷 KR-02 | ss | 665ms | 8Mbps | ★",
+    "🇰🇷 KR-03 | vmess | 672ms | 6Mbps | ★",
+    "🇰🇷 KR-04 | vmess | 689ms | 8Mbps | ★",
+    "🇰🇷 KR-05 | vmess | 693ms | 5Mbps | ★",
+    "🇰🇷 KR-06 | vmess | 693ms | 5Mbps | ★",
+    "🇰🇷 KR-07 | vmess | 708ms | ★",
+    "🇰🇷 KR-08 | vmess | 822ms | 8Mbps | ★",
+    "🇰🇷 KR-09 | vmess | 830ms | 8Mbps | ★",
+    "🇰🇷 KR-10 | vmess | 833ms | 8Mbps | ★",
+    "🇰🇷 KR-11 | vmess | 837ms | 8Mbps | ★",
+    "🇰🇷 KR-12 | vmess | 841ms | 8Mbps | ★",
+    "🇰🇷 KR-13 | vmess | 850ms | 8Mbps | ★",
+    "🇰🇷 KR-14 | vmess | 851ms | 8Mbps | ★",
+    "🇰🇷 KR-15 | vless | 871ms | ★",
+    "🇰🇷 KR-16 | vless | 967ms | 1Mbps | ★",
+    "🇰🇷 KR-17 | ss | 1135ms | ★"
+   ],
+   "default": "AUTO"
+  },
+  {
+   "type": "urltest",
+   "tag": "AUTO",
+   "outbounds": [
+    "🇰🇷 KR-01 | ss | 654ms | 8Mbps | ★",
+    "🇰🇷 KR-02 | ss | 665ms | 8Mbps | ★",
+    "🇰🇷 KR-03 | vmess | 672ms | 6Mbps | ★",
+    "🇰🇷 KR-04 | vmess | 689ms | 8Mbps | ★",
+    "🇰🇷 KR-05 | vmess | 693ms | 5Mbps | ★",
+    "🇰🇷 KR-06 | vmess | 693ms | 5Mbps | ★",
+    "🇰🇷 KR-07 | vmess | 708ms | ★",
+    "🇰🇷 KR-08 | vmess | 822ms | 8Mbps | ★",
+    "🇰🇷 KR-09 | vmess | 830ms | 8Mbps | ★",
+    "🇰🇷 KR-10 | vmess | 833ms | 8Mbps | ★",
+    "🇰🇷 KR-11 | vmess | 837ms | 8Mbps | ★",
+    "🇰🇷 KR-12 | vmess | 841ms | 8Mbps | ★",
+    "🇰🇷 KR-13 | vmess | 850ms | 8Mbps | ★",
+    "🇰🇷 KR-14 | vmess | 851ms | 8Mbps | ★",
+    "🇰🇷 KR-15 | vless | 871ms | ★",
+    "🇰🇷 KR-16 | vless | 967ms | 1Mbps | ★",
+    "🇰🇷 KR-17 | ss | 1135ms | ★"
+   ],
+   "url": "https://www.gstatic.com/generate_204",
+   "interval": "5m"
+  },
+  {
+   "tag": "🇰🇷 KR-01 | ss | 654ms | 8Mbps | ★",
+   "server": "141.164.37.134",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-02 | ss | 665ms | 8Mbps | ★",
+   "server": "141.164.34.105",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-03 | vmess | 672ms | 6Mbps | ★",
+   "server": "129.154.61.196",
+   "server_port": 800,
+   "type": "vmess",
+   "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-04 | vmess | 689ms | 8Mbps | ★",
+   "server": "129.154.61.196",
+   "server_port": 800,
+   "type": "vmess",
+   "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-05 | vmess | 693ms | 5Mbps | ★",
+   "server": "129.154.61.196",
+   "server_port": 800,
+   "type": "vmess",
+   "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-06 | vmess | 693ms | 5Mbps | ★",
+   "server": "129.154.61.196",
+   "server_port": 800,
+   "type": "vmess",
+   "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-07 | vmess | 708ms | ★",
+   "server": "129.154.61.196",
+   "server_port": 800,
+   "type": "vmess",
+   "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-08 | vmess | 822ms | 8Mbps | ★",
+   "server": "141.164.54.56",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-09 | vmess | 830ms | 8Mbps | ★",
+   "server": "141.164.54.56",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-10 | vmess | 833ms | 8Mbps | ★",
+   "server": "158.247.233.85",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-11 | vmess | 837ms | 8Mbps | ★",
+   "server": "141.164.34.105",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-12 | vmess | 841ms | 8Mbps | ★",
+   "server": "141.164.34.105",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-13 | vmess | 850ms | 8Mbps | ★",
+   "server": "141.164.37.134",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-14 | vmess | 851ms | 8Mbps | ★",
+   "server": "158.247.225.206",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-15 | vless | 871ms | ★",
+   "server": "152.69.226.63",
+   "server_port": 25555,
+   "type": "vless",
+   "uuid": "27c5483f-17f4-48ae-9a04-def53d88440d",
+   "transport": {
+    "type": "ws",
+    "path": "/"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-16 | vless | 967ms | 1Mbps | ★",
+   "server": "203.227.191.97",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "a816c16c-e49c-4504-b57c-8b984ba79c65",
+   "flow": "xtls-rprx-vision",
+   "tls": {
+    "enabled": true,
+    "server_name": "www.apple.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w",
+     "short_id": "48a23b8e56c6a285"
+    }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇰🇷 KR-17 | ss | 1135ms | ★",
+   "server": "115.161.136.145",
+   "server_port": 10099,
+   "type": "shadowsocks",
+   "method": "chacha20-ietf-poly1305",
+   "password": "12242",
+   "domain_resolver": "dns-local"
+  },
+  {
+   "type": "direct",
+   "tag": "direct"
+  },
+  {
+   "type": "block",
+   "tag": "block"
+  }
+ ],
+ "route": {
+  "rules": [
+   {
+    "action": "sniff"
+   },
+   {
+    "protocol": "dns",
+    "action": "hijack-dns"
+   },
+   {
+    "ip_is_private": true,
+    "outbound": "direct"
+   }
+  ],
+  "final": "PROXY",
+  "auto_detect_interface": true,
+  "default_domain_resolver": "dns-local"
+ },
+ "experimental": {
+  "cache_file": {
+   "enabled": true
+  }
+ }
+}
