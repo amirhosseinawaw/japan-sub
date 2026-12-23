@@ -39,23 +39,26 @@
    "tag": "PROXY",
    "outbounds": [
     "AUTO",
-    "🇸🇬 SG-01 | vmess | 673ms | 7Mbps | ★★",
-    "🇸🇬 SG-02 | ss | 677ms | 7Mbps | ★★",
-    "🇸🇬 SG-03 | ss | 676ms | 7Mbps | ★",
-    "🇸🇬 SG-04 | vmess | 682ms | 7Mbps | ★",
-    "🇸🇬 SG-05 | vmess | 680ms | 7Mbps | ★",
-    "🇸🇬 SG-06 | trojan | 898ms | 7Mbps | ★★",
-    "🇸🇬 SG-07 | vmess | 907ms | 7Mbps | ★★",
-    "🇸🇬 SG-08 | vmess | 923ms | ★★",
-    "🇸🇬 SG-09 | vmess | 891ms | 7Mbps | ★",
-    "🇸🇬 SG-10 | trojan | 912ms | 7Mbps | ★",
-    "🇸🇬 SG-11 | vmess | 914ms | 7Mbps | ★",
-    "🇸🇬 SG-12 | vless | 915ms | ★★",
-    "🇸🇬 SG-13 | vmess | 918ms | ★★",
-    "🇸🇬 SG-14 | vmess | 915ms | 7Mbps",
-    "🇸🇬 SG-15 | vmess | 960ms | ★★",
-    "🇸🇬 SG-16 | vmess | 953ms | ★",
-    "🇸🇬 SG-17 | vmess | 5354ms | ★★"
+    "🇸🇬 SG-01 | ss | 674ms | 7Mbps | ★★",
+    "🇸🇬 SG-02 | vmess | 687ms | 7Mbps | ★★",
+    "🇸🇬 SG-03 | vmess | 670ms | 7Mbps | ★★",
+    "🇸🇬 SG-04 | ss | 686ms | 7Mbps | ★★",
+    "🇸🇬 SG-05 | ss | 676ms | 7Mbps | ★★",
+    "🇸🇬 SG-06 | vmess | 678ms | 7Mbps | ★★",
+    "🇸🇬 SG-07 | vmess | 679ms | 7Mbps | ★",
+    "🇸🇬 SG-08 | vmess | 691ms | 7Mbps | ★",
+    "🇸🇬 SG-09 | ss | 664ms",
+    "🇸🇬 SG-10 | vmess | 899ms | 7Mbps | ★★",
+    "🇸🇬 SG-11 | vless | 897ms | 6Mbps | ★★",
+    "🇸🇬 SG-12 | trojan | 893ms | 7Mbps | ★★",
+    "🇸🇬 SG-13 | vmess | 919ms | ★★",
+    "🇸🇬 SG-14 | vmess | 920ms | ★★",
+    "🇸🇬 SG-15 | vmess | 942ms | ★★",
+    "🇸🇬 SG-16 | vmess | 922ms | ★★",
+    "🇸🇬 SG-17 | vmess | 910ms | ★",
+    "🇸🇬 SG-18 | vmess | 934ms | ★★",
+    "🇸🇬 SG-19 | vmess | 915ms | ★",
+    "🇸🇬 SG-20 | vmess | 917ms | ★"
    ],
    "default": "AUTO"
   },
@@ -63,29 +66,41 @@
    "type": "urltest",
    "tag": "AUTO",
    "outbounds": [
-    "🇸🇬 SG-01 | vmess | 673ms | 7Mbps | ★★",
-    "🇸🇬 SG-02 | ss | 677ms | 7Mbps | ★★",
-    "🇸🇬 SG-03 | ss | 676ms | 7Mbps | ★",
-    "🇸🇬 SG-04 | vmess | 682ms | 7Mbps | ★",
-    "🇸🇬 SG-05 | vmess | 680ms | 7Mbps | ★",
-    "🇸🇬 SG-06 | trojan | 898ms | 7Mbps | ★★",
-    "🇸🇬 SG-07 | vmess | 907ms | 7Mbps | ★★",
-    "🇸🇬 SG-08 | vmess | 923ms | ★★",
-    "🇸🇬 SG-09 | vmess | 891ms | 7Mbps | ★",
-    "🇸🇬 SG-10 | trojan | 912ms | 7Mbps | ★",
-    "🇸🇬 SG-11 | vmess | 914ms | 7Mbps | ★",
-    "🇸🇬 SG-12 | vless | 915ms | ★★",
-    "🇸🇬 SG-13 | vmess | 918ms | ★★",
-    "🇸🇬 SG-14 | vmess | 915ms | 7Mbps",
-    "🇸🇬 SG-15 | vmess | 960ms | ★★",
-    "🇸🇬 SG-16 | vmess | 953ms | ★",
-    "🇸🇬 SG-17 | vmess | 5354ms | ★★"
+    "🇸🇬 SG-01 | ss | 674ms | 7Mbps | ★★",
+    "🇸🇬 SG-02 | vmess | 687ms | 7Mbps | ★★",
+    "🇸🇬 SG-03 | vmess | 670ms | 7Mbps | ★★",
+    "🇸🇬 SG-04 | ss | 686ms | 7Mbps | ★★",
+    "🇸🇬 SG-05 | ss | 676ms | 7Mbps | ★★",
+    "🇸🇬 SG-06 | vmess | 678ms | 7Mbps | ★★",
+    "🇸🇬 SG-07 | vmess | 679ms | 7Mbps | ★",
+    "🇸🇬 SG-08 | vmess | 691ms | 7Mbps | ★",
+    "🇸🇬 SG-09 | ss | 664ms",
+    "🇸🇬 SG-10 | vmess | 899ms | 7Mbps | ★★",
+    "🇸🇬 SG-11 | vless | 897ms | 6Mbps | ★★",
+    "🇸🇬 SG-12 | trojan | 893ms | 7Mbps | ★★",
+    "🇸🇬 SG-13 | vmess | 919ms | ★★",
+    "🇸🇬 SG-14 | vmess | 920ms | ★★",
+    "🇸🇬 SG-15 | vmess | 942ms | ★★",
+    "🇸🇬 SG-16 | vmess | 922ms | ★★",
+    "🇸🇬 SG-17 | vmess | 910ms | ★",
+    "🇸🇬 SG-18 | vmess | 934ms | ★★",
+    "🇸🇬 SG-19 | vmess | 915ms | ★",
+    "🇸🇬 SG-20 | vmess | 917ms | ★"
    ],
    "url": "https://www.gstatic.com/generate_204",
    "interval": "5m"
   },
   {
-   "tag": "🇸🇬 SG-01 | vmess | 673ms | 7Mbps | ★★",
+   "tag": "🇸🇬 SG-01 | ss | 674ms | 7Mbps | ★★",
+   "server": "149.88.107.47",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-02 | vmess | 687ms | 7Mbps | ★★",
    "server": "149.88.23.207",
    "server_port": 18000,
    "type": "vmess",
@@ -95,7 +110,17 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-02 | ss | 677ms | 7Mbps | ★★",
+   "tag": "🇸🇬 SG-03 | vmess | 670ms | 7Mbps | ★★",
+   "server": "149.88.23.207",
+   "server_port": 18000,
+   "type": "vmess",
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-04 | ss | 686ms | 7Mbps | ★★",
    "server": "149.88.107.47",
    "server_port": 19999,
    "type": "shadowsocks",
@@ -104,7 +129,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-03 | ss | 676ms | 7Mbps | ★",
+   "tag": "🇸🇬 SG-05 | ss | 676ms | 7Mbps | ★★",
    "server": "158.173.142.9",
    "server_port": 19999,
    "type": "shadowsocks",
@@ -113,7 +138,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-04 | vmess | 682ms | 7Mbps | ★",
+   "tag": "🇸🇬 SG-06 | vmess | 678ms | 7Mbps | ★★",
    "server": "149.88.23.202",
    "server_port": 18000,
    "type": "vmess",
@@ -123,7 +148,17 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-05 | vmess | 680ms | 7Mbps | ★",
+   "tag": "🇸🇬 SG-07 | vmess | 679ms | 7Mbps | ★",
+   "server": "149.88.23.202",
+   "server_port": 18000,
+   "type": "vmess",
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "security": "auto",
+   "alter_id": 0,
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-08 | vmess | 691ms | 7Mbps | ★",
    "server": "149.88.23.207",
    "server_port": 18000,
    "type": "vmess",
@@ -133,33 +168,16 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-06 | trojan | 898ms | 7Mbps | ★★",
-   "server": "45.135.228.80",
-   "server_port": 443,
-   "type": "trojan",
-   "password": "UX82473651",
-   "tls": {
-    "enabled": true,
-    "server_name": "faithful-lemming.otter826.click"
-   },
+   "tag": "🇸🇬 SG-09 | ss | 664ms",
+   "server": "158.173.142.209",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-07 | vmess | 907ms | 7Mbps | ★★",
-   "server": "178.83.114.107",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇸🇬 SG-08 | vmess | 923ms | ★★",
+   "tag": "🇸🇬 SG-10 | vmess | 899ms | 7Mbps | ★★",
    "server": "178.83.114.98",
    "server_port": 1270,
    "type": "vmess",
@@ -173,47 +191,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-09 | vmess | 891ms | 7Mbps | ★",
-   "server": "178.83.114.89",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇸🇬 SG-10 | trojan | 912ms | 7Mbps | ★",
-   "server": "45.135.228.80",
-   "server_port": 443,
-   "type": "trojan",
-   "password": "UX82473651",
-   "tls": {
-    "enabled": true,
-    "server_name": "faithful-lemming.otter826.click"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇸🇬 SG-11 | vmess | 914ms | 7Mbps | ★",
-   "server": "178.83.114.42",
-   "server_port": 11371,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇸🇬 SG-12 | vless | 915ms | ★★",
+   "tag": "🇸🇬 SG-11 | vless | 897ms | 6Mbps | ★★",
    "server": "149.88.106.72",
    "server_port": 52014,
    "type": "vless",
@@ -235,35 +213,19 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-13 | vmess | 918ms | ★★",
-   "server": "149.88.107.51",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
+   "tag": "🇸🇬 SG-12 | trojan | 893ms | 7Mbps | ★★",
+   "server": "45.135.228.80",
+   "server_port": 443,
+   "type": "trojan",
+   "password": "UX82473651",
    "tls": {
     "enabled": true,
-    "server_name": "xmfhlpy.com"
+    "server_name": "faithful-lemming.otter826.click"
    },
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-14 | vmess | 915ms | 7Mbps",
-   "server": "178.83.114.35",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇸🇬 SG-15 | vmess | 960ms | ★★",
+   "tag": "🇸🇬 SG-13 | vmess | 919ms | ★★",
    "server": "178.83.114.17",
    "server_port": 1270,
    "type": "vmess",
@@ -277,7 +239,63 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-16 | vmess | 953ms | ★",
+   "tag": "🇸🇬 SG-14 | vmess | 920ms | ★★",
+   "server": "178.83.114.107",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-15 | vmess | 942ms | ★★",
+   "server": "178.83.114.42",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-16 | vmess | 922ms | ★★",
+   "server": "178.83.114.80",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-17 | vmess | 910ms | ★",
+   "server": "178.83.114.33",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-18 | vmess | 934ms | ★★",
    "server": "178.83.114.62",
    "server_port": 1270,
    "type": "vmess",
@@ -291,9 +309,23 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇸🇬 SG-17 | vmess | 5354ms | ★★",
-   "server": "178.83.114.6",
-   "server_port": 11371,
+   "tag": "🇸🇬 SG-19 | vmess | 915ms | ★",
+   "server": "178.83.114.89",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇸🇬 SG-20 | vmess | 917ms | ★",
+   "server": "158.173.142.208",
+   "server_port": 1270,
    "type": "vmess",
    "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
    "security": "auto",
@@ -321,6 +353,19 @@
    {
     "protocol": "dns",
     "action": "hijack-dns"
+   },
+   {
+    "protocol": "stun",
+    "outbound": "block"
+   },
+   {
+    "network": "udp",
+    "port": [
+     3478,
+     5349,
+     19302
+    ],
+    "outbound": "block"
    },
    {
     "ip_is_private": true,

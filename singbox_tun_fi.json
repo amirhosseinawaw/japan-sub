@@ -39,16 +39,16 @@
    "tag": "PROXY",
    "outbounds": [
     "AUTO",
-    "🇫🇮 FI-01 | ss | 330ms | 12Mbps | ★★",
-    "🇫🇮 FI-02 | ss | 330ms | 14Mbps | ★",
-    "🇫🇮 FI-03 | vmess | 432ms | 13Mbps | ★★",
-    "🇫🇮 FI-04 | vless | 437ms | 14Mbps | ★",
-    "🇫🇮 FI-05 | vmess | 457ms | 13Mbps | ★★",
-    "🇫🇮 FI-06 | vless | 474ms | 13Mbps | ★★",
-    "🇫🇮 FI-07 | vmess | 463ms | 13Mbps | ★★",
-    "🇫🇮 FI-08 | vmess | 456ms | 12Mbps | ★",
-    "🇫🇮 FI-09 | vmess | 468ms | 13Mbps | ★",
-    "🇫🇮 FI-10 | vless | 486ms | 12Mbps | ★★"
+    "🇫🇮 FI-01 | ss | 363ms | 15Mbps | ★★",
+    "🇫🇮 FI-02 | vmess | 440ms | 14Mbps | ★★",
+    "🇫🇮 FI-03 | vmess | 442ms | 14Mbps | ★★",
+    "🇫🇮 FI-04 | vmess | 451ms | 14Mbps | ★★",
+    "🇫🇮 FI-05 | vmess | 434ms | 14Mbps | ★",
+    "🇫🇮 FI-06 | vless | 451ms | 14Mbps | ★",
+    "🇫🇮 FI-07 | vmess | 456ms | 14Mbps | ★",
+    "🇫🇮 FI-08 | vless | 487ms | 12Mbps | ★★",
+    "🇫🇮 FI-09 | vless | 479ms | 14Mbps | ★★",
+    "🇫🇮 FI-10 | vmess | 481ms | 12Mbps | ★"
    ],
    "default": "AUTO"
   },
@@ -56,22 +56,22 @@
    "type": "urltest",
    "tag": "AUTO",
    "outbounds": [
-    "🇫🇮 FI-01 | ss | 330ms | 12Mbps | ★★",
-    "🇫🇮 FI-02 | ss | 330ms | 14Mbps | ★",
-    "🇫🇮 FI-03 | vmess | 432ms | 13Mbps | ★★",
-    "🇫🇮 FI-04 | vless | 437ms | 14Mbps | ★",
-    "🇫🇮 FI-05 | vmess | 457ms | 13Mbps | ★★",
-    "🇫🇮 FI-06 | vless | 474ms | 13Mbps | ★★",
-    "🇫🇮 FI-07 | vmess | 463ms | 13Mbps | ★★",
-    "🇫🇮 FI-08 | vmess | 456ms | 12Mbps | ★",
-    "🇫🇮 FI-09 | vmess | 468ms | 13Mbps | ★",
-    "🇫🇮 FI-10 | vless | 486ms | 12Mbps | ★★"
+    "🇫🇮 FI-01 | ss | 363ms | 15Mbps | ★★",
+    "🇫🇮 FI-02 | vmess | 440ms | 14Mbps | ★★",
+    "🇫🇮 FI-03 | vmess | 442ms | 14Mbps | ★★",
+    "🇫🇮 FI-04 | vmess | 451ms | 14Mbps | ★★",
+    "🇫🇮 FI-05 | vmess | 434ms | 14Mbps | ★",
+    "🇫🇮 FI-06 | vless | 451ms | 14Mbps | ★",
+    "🇫🇮 FI-07 | vmess | 456ms | 14Mbps | ★",
+    "🇫🇮 FI-08 | vless | 487ms | 12Mbps | ★★",
+    "🇫🇮 FI-09 | vless | 479ms | 14Mbps | ★★",
+    "🇫🇮 FI-10 | vmess | 481ms | 12Mbps | ★"
    ],
    "url": "https://www.gstatic.com/generate_204",
    "interval": "5m"
   },
   {
-   "tag": "🇫🇮 FI-01 | ss | 330ms | 12Mbps | ★★",
+   "tag": "🇫🇮 FI-01 | ss | 363ms | 15Mbps | ★★",
    "server": "107.149.35.18",
    "server_port": 19999,
    "type": "shadowsocks",
@@ -80,16 +80,21 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-02 | ss | 330ms | 14Mbps | ★",
-   "server": "107.149.35.18",
-   "server_port": 19999,
-   "type": "shadowsocks",
-   "method": "aes-256-gcm",
-   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "tag": "🇫🇮 FI-02 | vmess | 440ms | 14Mbps | ★★",
+   "server": "107.149.35.6",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-03 | vmess | 432ms | 13Mbps | ★★",
+   "tag": "🇫🇮 FI-03 | vmess | 442ms | 14Mbps | ★★",
    "server": "107.149.35.15",
    "server_port": 11371,
    "type": "vmess",
@@ -103,7 +108,35 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-04 | vless | 437ms | 14Mbps | ★",
+   "tag": "🇫🇮 FI-04 | vmess | 451ms | 14Mbps | ★★",
+   "server": "leviko-fi1385.shopingggg.ir",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-05 | vmess | 434ms | 14Mbps | ★",
+   "server": "107.149.35.15",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-06 | vless | 451ms | 14Mbps | ★",
    "server": "107.149.35.16",
    "server_port": 52014,
    "type": "vless",
@@ -125,9 +158,9 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-05 | vmess | 457ms | 13Mbps | ★★",
-   "server": "107.149.35.6",
-   "server_port": 11371,
+   "tag": "🇫🇮 FI-07 | vmess | 456ms | 14Mbps | ★",
+   "server": "107.149.35.17",
+   "server_port": 1270,
    "type": "vmess",
    "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
    "security": "auto",
@@ -139,7 +172,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-06 | vless | 474ms | 13Mbps | ★★",
+   "tag": "🇫🇮 FI-08 | vless | 487ms | 12Mbps | ★★",
    "server": "77.83.247.149",
    "server_port": 443,
    "type": "vless",
@@ -161,49 +194,7 @@
    "domain_resolver": "dns-local"
   },
   {
-   "tag": "🇫🇮 FI-07 | vmess | 463ms | 13Mbps | ★★",
-   "server": "107.149.35.17",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-08 | vmess | 456ms | 12Mbps | ★",
-   "server": "107.149.35.15",
-   "server_port": 11371,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-09 | vmess | 468ms | 13Mbps | ★",
-   "server": "107.149.35.17",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com"
-   },
-   "domain_resolver": "dns-local"
-  },
-  {
-   "tag": "🇫🇮 FI-10 | vless | 486ms | 12Mbps | ★★",
+   "tag": "🇫🇮 FI-09 | vless | 479ms | 14Mbps | ★★",
    "server": "77.83.247.149",
    "server_port": 443,
    "type": "vless",
@@ -221,6 +212,20 @@
      "public_key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
      "short_id": "1b430b2d"
     }
+   },
+   "domain_resolver": "dns-local"
+  },
+  {
+   "tag": "🇫🇮 FI-10 | vmess | 481ms | 12Mbps | ★",
+   "server": "leviko-fi1385.shopingggg.ir",
+   "server_port": 11371,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
    },
    "domain_resolver": "dns-local"
   },
@@ -241,6 +246,19 @@
    {
     "protocol": "dns",
     "action": "hijack-dns"
+   },
+   {
+    "protocol": "stun",
+    "outbound": "block"
+   },
+   {
+    "network": "udp",
+    "port": [
+     3478,
+     5349,
+     19302
+    ],
+    "outbound": "block"
    },
    {
     "ip_is_private": true,
