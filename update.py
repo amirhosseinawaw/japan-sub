@@ -115,12 +115,12 @@ TELEGRAM_PAGES = 3  # preview pages per channel (newest first)
 
 # country -> (flag, final cap, real-test candidates)
 COUNTRIES = {
-    "JP": ("🇯🇵", 30, 200),
-    "KR": ("🇰🇷", 25, 200),
-    "DE": ("🇩🇪", 15, 90),
-    "NL": ("🇳🇱", 15, 90),
-    "SG": ("🇸🇬", 15, 90),
-    "FI": ("🇫🇮", 15, 90),
+    "JP": ("🇯🇵", 50, 200),
+    "KR": ("🇰🇷", 50, 200),
+    "DE": ("🇩🇪", 40, 90),
+    "NL": ("🇳🇱", 40, 90),
+    "SG": ("🇸🇬", 40, 90),
+    "FI": ("🇫🇮", 40, 90),
 }
 # Quality gates: a shorter fast list beats a long slow one.
 MAX_TCP_MS = 700    # drop candidates whose bare TCP connect is slower
@@ -142,7 +142,7 @@ UDP_PROTOS = {"hysteria2", "hy2", "tuic"}
 OUT_DIR = os.environ.get("OUTPUT_DIR", ".")
 MMDB = os.environ.get("GEOIP_MMDB", "Country.mmdb")
 SINGBOX = os.environ.get("SINGBOX_BIN", "sing-box")
-SKIP_REAL = os.environ.get("SKIP_REAL_TEST") == "1"
+SKIP_REAL = os.environ.get("SKIP_REAL_TEST", "1") == "1"
 TEST_URL = "https://www.gstatic.com/generate_204"
 SPEED_URL = "https://speed.cloudflare.com/__down?bytes=2000000"
 
@@ -910,7 +910,7 @@ def write_outputs(final, history, stats):
                 {"type": "selector", "tag": "PROXY",
                  "outbounds": ["AUTO"] + tags, "default": "AUTO"},
                 {"type": "urltest", "tag": "AUTO", "outbounds": tags,
-                 "url": TEST_URL, "interval": "1m", "tolerance": 50},
+                 "url": TEST_URL, "interval": "30s", "tolerance": 50},
             ] + outbounds,
             "route": {"final": "PROXY", "auto_detect_interface": True},
         }
