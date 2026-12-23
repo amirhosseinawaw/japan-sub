@@ -3,7 +3,9 @@
 Smart subscription builder v2 (Japan-first, multi-country).
 
 Pipeline (runs on GitHub Actions every 30 minutes):
-  1. Fetch public config lists published on GitHub (SOURCES below).
+  1. Fetch public config lists published on GitHub (SOURCES below)
+     and recent posts from public Telegram channels
+     (TELEGRAM_CHANNELS below, via the t.me/s/ web preview).
   2. Extract proxy links with regex: vless / vmess / trojan / ss /
      hysteria2 / hy2 / tuic. Parse every link (host, port, params).
   3. Resolve every host and look the IP up in an offline GeoIP
@@ -24,7 +26,7 @@ Pipeline (runs on GitHub Actions every 30 minutes):
        sub.txt        Japan, base64 (v2rayNG / Karing)  [main link]
        sub_plain.txt  Japan, plain links
        sub_all.txt    all countries, base64
-       sub_de/nl/sg/fi.txt   per-country base64
+       sub_kr/de/nl/sg/fi.txt   per-country base64
        clash.yaml     Mihomo/Clash full config
        singbox.json   sing-box config (selector + urltest)
        stats.json     run statistics
@@ -39,6 +41,7 @@ remark-filtered like v1.
 import base64
 import concurrent.futures
 import hashlib
+import html
 import json
 import os
 import re
@@ -62,9 +65,28 @@ SOURCES = [
     "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
 ]
 
+# Public Telegram channels whose recent posts are scanned through
+# the t.me/s/<channel> web preview (no account or token needed).
+# Only channels verified to post raw config links are listed.
+TELEGRAM_CHANNELS = [
+    "abc_vpn_configs",
+    "PrivateVPNs",
+    "VlessConfig",
+    "FreakConfig",
+    "EliV2ray",
+    "V2rayNG3",
+    "Easy_Free_VPN",
+    "v2ray_for_free",
+    "FreeV2rays",
+    "CAA_V2ray",
+    "supreme_vpns",
+]
+TELEGRAM_PAGES = 3  # preview pages per channel (newest first)
+
 # country -> (flag, final cap, real-test candidates)
 COUNTRIES = {
     "JP": ("🇯🇵", 40, 90),
+    "KR": ("🇰🇷", 30, 60),
     "DE": ("🇩🇪", 20, 40),
     "NL": ("🇳🇱", 20, 40),
     "SG": ("🇸🇬", 20, 40),
@@ -72,6 +94,7 @@ COUNTRIES = {
 }
 LABEL_RE = {
     "JP": re.compile(r"🇯🇵|japan|tokyo|osaka|nagoya|fukuoka|sapporo|yokohama|(?<![a-z])jp(?![a-z])|日本|ژاپن", re.I),
+    "KR": re.compile(r"🇰🇷|south korea|korea|seoul|busan|incheon|(?<![a-z])kr(?![a-z])|대한민국|한국|کره جنوبی|سئول", re.I),
     "DE": re.compile(r"🇩🇪|germany|frankfurt|berlin|munich|(?<![a-z])de(?![a-z])|آلمان", re.I),
     "NL": re.compile(r"🇳🇱|netherlands|amsterdam|holland|(?<![a-z])nl(?![a-z])|هلند", re.I),
     "SG": re.compile(r"🇸🇬|singapore|(?<![a-z])sg(?![a-z])|سنگاپور", re.I),
@@ -163,22 +186,65 @@ def rename(d, new_name):
     return base + "#" + urllib.parse.quote(new_name)
 
 
+def extract_links(text):
+    found = LINK_RE.findall(html.unescape(text))
+    if len(found) < 5:  # maybe the whole file is base64
+        try:
+            found = LINK_RE.findall(b64decode_loose(text))
+        except Exception:
+            pass
+    return found
+
+
+def fetch_telegram_channel(channel):
+    """Recent config links from a public channel's web preview.
+
+    Walks TELEGRAM_PAGES preview pages backwards with ?before=<id>.
+    Returns (links, pages_ok). No account, token or joining needed.
+    """
+    links, pages_ok, before = [], 0, None
+    for _ in range(TELEGRAM_PAGES):
+        url = f"https://t.me/s/{channel}"
+        if before:
+            url += f"?before={before}"
+        try:
+            text = fetch(url, timeout=20)
+        except Exception as e:
+            log(f"telegram FAIL {channel}: {e}")
+            break
+        pages_ok += 1
+        links.extend(extract_links(text))
+        ids = [int(i) for i in re.findall(
+            rf'data-post="{re.escape(channel)}/(\d+)"', text, re.I)]
+        if not ids:
+            break
+        before = min(ids)
+    return links, pages_ok
+
+
 def collect():
     links, ok_sources = [], 0
+    source_stats = {"github_ok": 0, "github_links": 0,
+                    "telegram_ok": 0, "telegram_links": 0}
     for url in SOURCES:
         try:
-            text = fetch(url)
-            found = LINK_RE.findall(text)
-            if len(found) < 5:  # maybe the whole file is base64
-                try:
-                    found = LINK_RE.findall(b64decode_loose(text))
-                except Exception:
-                    pass
+            found = extract_links(fetch(url))
             links.extend(found)
             ok_sources += 1
+            source_stats["github_ok"] += 1
+            source_stats["github_links"] += len(found)
             log(f"source ok {len(found):6d}  {url.split('/')[4]}")
         except Exception as e:
             log(f"source FAIL {e}  {url}")
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(fetch_telegram_channel, TELEGRAM_CHANNELS))
+    for channel, (found, pages_ok) in zip(TELEGRAM_CHANNELS, results):
+        if pages_ok:
+            links.extend(found)
+            ok_sources += 1
+            source_stats["telegram_ok"] += 1
+            source_stats["telegram_links"] += len(found)
+            log(f"telegram ok {len(found):6d}  @{channel} ({pages_ok} pages)")
     parsed, seen = [], set()
     for link in links:
         d = parse_link(link)
@@ -190,7 +256,7 @@ def collect():
         seen.add(d["key"])
         parsed.append(d)
     log(f"total links {len(links)} unique parsed {len(parsed)}")
-    return parsed, ok_sources
+    return parsed, ok_sources, source_stats
 
 
 # ---------------------------------------------------------------- geo
@@ -261,6 +327,49 @@ def assign_countries(parsed):
         code = country_of_ip.get(d.get("ip"))
         d["country"] = code if code in COUNTRIES else None
     return "ip-api-fallback"
+
+
+def verify_final_countries(final):
+    """Cross-check finalists' IPs against ip-api.com.
+
+    GeoIP decides the category; this second source only removes a
+    finalist when it positively reports a different country. If the
+    check itself is unavailable, finalists are kept as GeoIP found
+    them, so an outage never empties a country list.
+    """
+    ips = sorted({d["ip"] for rows in final.values() for d in rows
+                  if d.get("ip")})
+    country_of_ip = {}
+    for i in range(0, len(ips), 100):
+        batch = ips[i:i + 100]
+        try:
+            req = urllib.request.Request(
+                "http://ip-api.com/batch?fields=status,query,countryCode",
+                data=json.dumps(batch).encode(),
+                headers={"Content-Type": "application/json",
+                         "User-Agent": "zargari-sub/2.1"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                for row in json.loads(r.read()):
+                    if row.get("status") == "success":
+                        country_of_ip[row["query"]] = row.get("countryCode")
+        except Exception as e:
+            log(f"final country cross-check unavailable: {e}")
+            return final
+    removed = 0
+    for code, rows in final.items():
+        kept = []
+        for d in rows:
+            checked = country_of_ip.get(d.get("ip"))
+            if checked and checked != code:
+                removed += 1
+                log(f"country cross-check removed {code} candidate "
+                    f"reported as {checked}")
+                continue
+            kept.append(d)
+        final[code] = kept
+    log(f"country cross-check: {len(country_of_ip)} IPs checked, "
+        f"{removed} removed")
+    return final
 
 
 def tcp_test(d):
@@ -754,7 +863,7 @@ def write_outputs(final, history, stats):
 
 def main():
     t0 = time.time()
-    parsed, ok_sources = collect()
+    parsed, ok_sources, source_stats = collect()
     method = assign_countries(parsed)
     by_country = {c: [d for d in parsed if d.get("country") == c]
                   for c in COUNTRIES}
@@ -832,15 +941,19 @@ def main():
                 continue
             seen_ep.add(ep)
             picked.append(d)
-            if len(picked) >= cap:
+            if len(picked) >= cap + 15:  # spares for the cross-check
                 break
         final[code] = picked
+    final = verify_final_countries(final)
+    for code, (_, cap, _) in COUNTRIES.items():
+        final[code] = final.get(code, [])[:cap]
 
     stats = {
         "updated_at": now,
         "geo_method": method,
         "real_test": did_real,
         "sources_ok": ok_sources,
+        "sources": source_stats,
         "links_parsed": len(parsed),
         "candidates": {c: len(v) for c, v in by_country.items()},
         "tested": len(to_test),
