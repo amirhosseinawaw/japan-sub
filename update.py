@@ -63,6 +63,13 @@ SOURCES = [
     "https://raw.githubusercontent.com/ts-sf/fly/main/v2",
     "https://raw.githubusercontent.com/ndsphonemy/proxy-sub/main/speed.txt",
     "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub",
+    "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_1.txt",
+    "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_2.txt",
+    "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_3.txt",
+    "https://raw.githubusercontent.com/freeVpnMan/abc-configs-free-vpn-proxy/main/README.md",
+    "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/config.txt",
+    "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub1.txt",
+    "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt",
 ]
 
 # Public Telegram channels whose recent posts are scanned through
@@ -80,13 +87,33 @@ TELEGRAM_CHANNELS = [
     "FreeV2rays",
     "CAA_V2ray",
     "supreme_vpns",
+    "proxystore11",
+    "DirectVPN",
+    "VmessProtocol",
+    "yaney_01",
+    "v2ray_outlineir",
+    "Outline_Vpn",
+    "v2rayan",
+    "free4allVPN",
+    "vpn_ocean",
+    "configV2rayForFree",
+    "iranvpnet",
+    "Daily_Configs",
+    "v2ray_config",
+    "vless_vmess",
+    "DailyV2ray",
+    "v2rayfree",
+    "FreeV2rayConfig",
+    "v2rayngvpn",
+    "v2box",
+    "SolVPN",
 ]
 TELEGRAM_PAGES = 3  # preview pages per channel (newest first)
 
 # country -> (flag, final cap, real-test candidates)
 COUNTRIES = {
     "JP": ("🇯🇵", 40, 90),
-    "KR": ("🇰🇷", 30, 60),
+    "KR": ("🇰🇷", 30, 100),
     "DE": ("🇩🇪", 20, 40),
     "NL": ("🇳🇱", 20, 40),
     "SG": ("🇸🇬", 20, 40),
@@ -236,7 +263,7 @@ def collect():
             log(f"source ok {len(found):6d}  {url.split('/')[4]}")
         except Exception as e:
             log(f"source FAIL {e}  {url}")
-    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+    with concurrent.futures.ThreadPoolExecutor(12) as ex:
         results = list(ex.map(fetch_telegram_channel, TELEGRAM_CHANNELS))
     for channel, (found, pages_ok) in zip(TELEGRAM_CHANNELS, results):
         if pages_ok:
