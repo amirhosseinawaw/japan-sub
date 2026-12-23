@@ -27,7 +27,6 @@
 | 🧩 Clash / Mihomo | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/clash.yaml` |
 | 📦 sing-box | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox.json` |
 | 🛡️ ضد نشت TUN (همه کشورها) | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox_tun.json` |
-| 🛡️ ضد نشت TUN کره جنوبی | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox_tun_kr.json` |
 
 ### چطور اضافه کنم؟
 

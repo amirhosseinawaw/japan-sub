@@ -937,9 +937,6 @@ def write_outputs(final, history, stats):
                 "rules": [
                     {"action": "sniff"},
                     {"protocol": "dns", "action": "hijack-dns"},
-                    {"protocol": "stun", "outbound": "block"},
-                    {"network": "udp", "port": [3478, 5349, 19302],
-                     "outbound": "block"},
                     {"ip_is_private": True, "outbound": "direct"},
                 ],
                 "final": "PROXY",
@@ -953,6 +950,8 @@ def write_outputs(final, history, stats):
 
     write_tun("singbox_tun.json", all_rows)
     for code in COUNTRIES:
+        if code == "KR":  # Amir asked to remove the Korea TUN config
+            continue
         write_tun(f"singbox_tun_{code.lower()}.json", named[code])
 
     with open(os.path.join(OUT_DIR, "stats.json"), "w") as f:
