@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T11:46:44.395139+00:00",
+ "updated_at": "2026-12-24T11:51:29.275167+00:00",
  "geo_method": "geoip-mmdb",
  "real_test": false,
  "sources_ok": 50,
@@ -11,14 +11,14 @@
  },
  "links_parsed": 34226,
  "candidates": {
-  "JP": 658,
+  "JP": 652,
   "KR": 258,
-  "DE": 3198,
-  "NL": 1927,
-  "US": 6753,
-  "FI": 484
+  "DE": 3196,
+  "NL": 1928,
+  "US": 6760,
+  "FI": 483
  },
- "tested": 717,
+ "tested": 720,
  "iran_tested": 0,
  "iran_ok": 0,
  "passed": 0,
@@ -26,17 +26,17 @@
   "JP": 100,
   "KR": 78,
   "DE": 80,
-  "NL": 80,
+  "NL": 70,
   "US": 80,
   "FI": 80
  },
  "protocols": {
-  "vless": 380,
-  "trojan": 63,
-  "vmess": 42,
-  "ss": 4,
+  "vless": 371,
+  "trojan": 62,
+  "vmess": 43,
+  "ss": 3,
   "hysteria2": 1,
   "hy2": 8
  },
- "runtime_sec": 113
+ "runtime_sec": 109
 }
