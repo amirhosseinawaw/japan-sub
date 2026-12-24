@@ -823,12 +823,14 @@ def iran_bonus(d):
     else:
         s -= 20
     sni = (p.get("sni") or p.get("host") or "").lower()
-    if any(b in sni for b in BAD_SNI):
+    if any(b in sni for b in BAD_SNI) or sni.endswith(".ir"):
         s -= 45
     elif any(sni == g or sni.endswith("." + g) for g in GOOD_SNI):
         s += 20
     elif not sni and (p.get("security") or "").lower() == "reality":
         s -= 10
+    if (p.get("type") or "").lower() == "xhttp":
+        s -= 20  # spotty client support in Karing
     return s
 
 
