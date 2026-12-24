@@ -4,7 +4,7 @@
 
 ### ساب‌لینک هوشمند زرگری
 
-**اشتراک خودکار سرورهای تست‌شدهٔ ژاپن، کره جنوبی، آلمان، هلند، سنگاپور و فنلاند**
+**اشتراک خودکار سرورهای تست‌شدهٔ ژاپن، کره جنوبی، آلمان، هلند، آمریکا و فنلاند**
 برای v2rayNG، برنامه‌های هستهٔ sing-box مثل Karing و Clash/Mihomo
 
 هر نیم ساعت خودش تازه می‌شود؛ بدون دخالت دست، بدون سرور دستی، بدون لیست مرده.
@@ -22,7 +22,7 @@
 | 🇰🇷 **کره جنوبی** | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_kr.txt` |
 | 🇩🇪 آلمان | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_de.txt` |
 | 🇳🇱 هلند | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_nl.txt` |
-| 🇸🇬 سنگاپور | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_sg.txt` |
+| 🇺🇸 آمریکا | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_us.txt` |
 | 🇫🇮 فنلاند | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/sub_fi.txt` |
 | 🧩 Clash / Mihomo | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/clash.yaml` |
 | 📦 sing-box | `https://raw.githubusercontent.com/amirhosseinawaw/zargari-sub/main/singbox.json` |

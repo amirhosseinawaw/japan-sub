@@ -119,7 +119,7 @@ COUNTRIES = {
     "KR": ("🇰🇷", 100, 200),
     "DE": ("🇩🇪", 80, 90),
     "NL": ("🇳🇱", 80, 90),
-    "SG": ("🇸🇬", 80, 90),
+    "US": ("🇺🇸", 80, 90),
     "FI": ("🇫🇮", 80, 90),
 }
 # Quality gates: a shorter fast list beats a long slow one.
@@ -131,7 +131,7 @@ LABEL_RE = {
     "KR": re.compile(r"🇰🇷|south korea|korea|seoul|busan|incheon|(?<![a-z])kr(?![a-z])|대한민국|한국|کره جنوبی|سئول", re.I),
     "DE": re.compile(r"🇩🇪|germany|frankfurt|berlin|munich|(?<![a-z])de(?![a-z])|آلمان", re.I),
     "NL": re.compile(r"🇳🇱|netherlands|amsterdam|holland|(?<![a-z])nl(?![a-z])|هلند", re.I),
-    "SG": re.compile(r"🇸🇬|singapore|(?<![a-z])sg(?![a-z])|سنگاپور", re.I),
+    "US": re.compile(r"🇺🇸|united states|america|(?<![a-z])us(?![a-z])|آمریکا|امریکا", re.I),
     "FI": re.compile(r"🇫🇮|finland|helsinki|(?<![a-z])fi(?![a-z])|فنلاند", re.I),
 }
 LINK_RE = re.compile(
