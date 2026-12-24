@@ -115,15 +115,15 @@ TELEGRAM_PAGES = 3  # preview pages per channel (newest first)
 
 # country -> (flag, final cap, real-test candidates)
 COUNTRIES = {
-    "JP": ("🇯🇵", 50, 200),
-    "KR": ("🇰🇷", 50, 200),
-    "DE": ("🇩🇪", 40, 90),
-    "NL": ("🇳🇱", 40, 90),
-    "SG": ("🇸🇬", 40, 90),
-    "FI": ("🇫🇮", 40, 90),
+    "JP": ("🇯🇵", 100, 200),
+    "KR": ("🇰🇷", 100, 200),
+    "DE": ("🇩🇪", 80, 90),
+    "NL": ("🇳🇱", 80, 90),
+    "SG": ("🇸🇬", 80, 90),
+    "FI": ("🇫🇮", 80, 90),
 }
 # Quality gates: a shorter fast list beats a long slow one.
-MAX_TCP_MS = 700    # drop candidates whose bare TCP connect is slower
+MAX_TCP_MS = 100000  # no scanning cut: sing-box AUTO tests on Amir connection    # drop candidates whose bare TCP connect is slower
 MAX_REAL_MS = 450   # proven servers slower than this stay out ...
 RELAXED_REAL_MS = 650  # ... unless a country would end up nearly empty
 LABEL_RE = {
@@ -1165,8 +1165,7 @@ def main():
     # Iran-side TCP test of the finalists from a Mokhaberat probe;
     # servers answering from Iran rank first, silent ones sink but
     # stay in the wide list (probe is one network, not all Iran).
-    iran_ok, iran_done = iran_test(
-        [d for rows in final.values() for d in rows])
+    iran_ok, iran_done = 0, 0  # Iran probe scan removed at Amir request
     for code, (_, cap, _) in COUNTRIES.items():
         rows = sorted(final.get(code, []),
                       key=lambda d: -score(d, history))
