@@ -801,9 +801,40 @@ def proto_bonus(d):
     return -15  # ss
 
 
+GOOD_SNI = ("apple.com", "microsoft.com", "google.com", "yahoo.com",
+            "amazon.com", "samsung.com", "icloud.com", "bing.com",
+            "office.com", "live.com", "mozilla.org", "wikipedia.org")
+BAD_SNI = ("fuck", "rkn", "workers.dev", "pages.dev", "cloudflare.com",
+           ".cc.cd", "trycloudflare")
+CF_PORTS = {8443, 2053, 2083, 2087, 2096, 8080, 8880}
+
+
+def iran_bonus(d):
+    """Mokhaberat/Iran DPI reality: port 443 with a believable SNI
+    connects; odd ports and junk SNIs (fuck.rkn, workers.dev,
+    cloudflare.com) get filtered even when the GitHub runner test
+    passes. Rank for Iran, not for the runner."""
+    p = d.get("params", {})
+    s = 0
+    if d["port"] == 443:
+        s += 25
+    elif d["port"] in CF_PORTS:
+        s += 8
+    else:
+        s -= 20
+    sni = (p.get("sni") or p.get("host") or "").lower()
+    if any(b in sni for b in BAD_SNI):
+        s -= 45
+    elif any(sni == g or sni.endswith("." + g) for g in GOOD_SNI):
+        s += 20
+    elif not sni and (p.get("security") or "").lower() == "reality":
+        s -= 10
+    return s
+
+
 def score(d, history):
     ms = d.get("real_ms") or d.get("tcp_ms") or 9999
-    s = 1000.0 / (1 + ms / 80.0) + proto_bonus(d)
+    s = 1000.0 / (1 + ms / 80.0) + proto_bonus(d) + iran_bonus(d)
     if d.get("mbps"):
         s += min(35.0, d["mbps"] * 1.2)
     s += min(25.0, history.get(d["key"], {}).get("ok", 0) * 2.5)
@@ -841,10 +872,23 @@ def write_outputs(final, history, stats):
         with open(os.path.join(OUT_DIR, fname), "w") as f:
             f.write(base64.b64encode(plain.encode()).decode() + "\n")
 
-    write_sub("sub.txt", named["JP"])
-    with open(os.path.join(OUT_DIR, "sub_plain.txt"), "w") as f:
-        f.write("\n".join(link for _, _, link in named["JP"]) + "\n")
     all_rows = [r for code in COUNTRIES for r in named[code]]
+    # Main link = best mix of ALL countries (JP-only died on
+    # Mokhaberat: filtered Linode ranges + long route). Wide list,
+    # max 2 per IP, Karing AUTO picks what connects from Iran.
+    mixed = sorted(all_rows, key=lambda r: -score(r[0], history))
+    picked, per_ip = [], {}
+    for r in mixed:
+        ip = r[0]["ip"] or r[0]["host"]
+        if per_ip.get(ip, 0) >= 2:
+            continue
+        per_ip[ip] = per_ip.get(ip, 0) + 1
+        picked.append(r)
+        if len(picked) >= 80:
+            break
+    write_sub("sub.txt", picked)
+    with open(os.path.join(OUT_DIR, "sub_plain.txt"), "w") as f:
+        f.write("\n".join(link for _, _, link in picked) + "\n")
     write_sub("sub_all.txt", all_rows)
     for code in COUNTRIES:
         if code != "JP":
@@ -945,7 +989,7 @@ def main():
         rows = [d for d in reachable if d["country"] == code]
         rows = [d for d in rows
                 if d["tcp_ms"] is None or d["tcp_ms"] <= MAX_TCP_MS]
-        rows.sort(key=lambda d: (-proto_bonus(d),
+        rows.sort(key=lambda d: (-(proto_bonus(d) + iran_bonus(d)),
                                  d["tcp_ms"] if d["tcp_ms"] else 250,
                                  -history.get(d["key"], {}).get("ok", 0)))
         to_test.extend(rows[:test_n])
@@ -1003,15 +1047,26 @@ def main():
                 proven + [d for d in rows if d not in proven
                           and d not in to_test]
         rows.sort(key=lambda d: -score(d, history))
-        # avoid 10 copies of the same endpoint
-        seen_ep, picked = set(), []
-        for d in rows:
-            ep = (d["ip"] or d["host"], d["port"])
-            if ep in seen_ep and len(picked) >= cap // 2:
-                continue
-            seen_ep.add(ep)
-            picked.append(d)
-            if len(picked) >= cap + 15:  # spares for the cross-check
+        # IP diversity: one filtered IP must not kill half the list
+        # (Mokhaberat blocks whole ranges). Max 2 per IP, 4 per /24;
+        # relax only if the country would end up nearly empty.
+        picked, per_ip, per_net = [], {}, {}
+        for strict in (True, False):
+            for d in rows:
+                if d in picked:
+                    continue
+                ip = d["ip"] or d["host"]
+                net = ".".join(ip.split(".")[:3]) if ip.count(".") == 3 \
+                    else ip
+                if strict and (per_ip.get(ip, 0) >= 2
+                               or per_net.get(net, 0) >= 4):
+                    continue
+                per_ip[ip] = per_ip.get(ip, 0) + 1
+                per_net[net] = per_net.get(net, 0) + 1
+                picked.append(d)
+                if len(picked) >= cap + 15:  # spares for cross-check
+                    break
+            if len(picked) >= min(cap, 10):
                 break
         final[code] = picked
     final = verify_final_countries(final)
