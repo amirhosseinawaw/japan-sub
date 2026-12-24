@@ -848,7 +848,7 @@ def score(d, history):
     return s
 
 
-def iran_test(rows, max_tests=140):
+def iran_test(rows, max_tests=100):
     """TCP-connect test from INSIDE Iran via Globalping's free
     probes (AS58224 = Iran Telecommunication Company / Mokhaberat).
     The GitHub runner test only proves a server works abroad;
@@ -856,7 +856,8 @@ def iran_test(rows, max_tests=140):
     d['iran_ms'] (avg ms) or 0 (no answer). Best-effort: any API
     failure leaves rows untouched."""
     if os.environ.get("GLOBALPING", "1") == "0":
-        return 0
+        return 0, 0
+    rows = sorted(rows, key=lambda d: -(proto_bonus(d) + iran_bonus(d)))
     endpoints = {}
     for d in rows:
         endpoints.setdefault((d["ip"] or d["host"], d["port"]), []).append(d)
@@ -871,7 +872,7 @@ def iran_test(rows, max_tests=140):
         log(f"globalping limits check failed: {e}")
     if not targets:
         log("globalping: no budget/targets, skipping Iran test")
-        return 0
+        return 0, 0
 
     def one(item):
         (host, port), ds = item
@@ -909,7 +910,7 @@ def iran_test(rows, max_tests=140):
             except Exception:
                 pass
     log(f"iran test (Mokhaberat probe): {ok}/{done} answered")
-    return ok
+    return ok, done
 
 
 def display_name(d, idx, history):
@@ -1162,7 +1163,8 @@ def main():
     # Iran-side TCP test of the finalists from a Mokhaberat probe;
     # servers answering from Iran rank first, silent ones sink but
     # stay in the wide list (probe is one network, not all Iran).
-    iran_test([d for rows in final.values() for d in rows])
+    iran_ok, iran_done = iran_test(
+        [d for rows in final.values() for d in rows])
     for code, (_, cap, _) in COUNTRIES.items():
         rows = sorted(final.get(code, []),
                       key=lambda d: -score(d, history))
@@ -1177,6 +1179,8 @@ def main():
         "links_parsed": len(parsed),
         "candidates": {c: len(v) for c, v in by_country.items()},
         "tested": len(to_test),
+        "iran_tested": iran_done,
+        "iran_ok": iran_ok,
         "passed": len(passed),
         "servers": {c: len(v) for c, v in final.items()},
         "protocols": {},
