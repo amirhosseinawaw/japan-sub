@@ -841,10 +841,10 @@ def score(d, history):
     if d.get("real_ms"):
         s += 40  # proven working beats merely reachable
     if d.get("iran_ms"):
-        s += 80  # answered TCP from inside Iran (Mokhaberat probe)
+        s += 200  # answered TCP from inside Iran (Mokhaberat probe)
         s += 1000.0 / (1 + d["iran_ms"] / 80.0) * 0.5
     elif d.get("iran_ms") == 0:
-        s -= 80  # tested from Iran, no answer: filtered/dead there
+        s -= 200  # tested from Iran, no answer: filtered/dead there
     return s
 
 
@@ -857,7 +857,7 @@ def iran_test(rows, max_tests=100):
     failure leaves rows untouched."""
     if os.environ.get("GLOBALPING", "1") == "0":
         return 0, 0
-    rows = sorted(rows, key=lambda d: -(proto_bonus(d) + iran_bonus(d)))
+    rows = sorted(rows, key=lambda d: -score(d, {}))
     endpoints = {}
     for d in rows:
         endpoints.setdefault((d["ip"] or d["host"], d["port"]), []).append(d)
