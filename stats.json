@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T10:52:43.753827+00:00",
+ "updated_at": "2026-12-24T10:57:34.710783+00:00",
  "geo_method": "geoip-mmdb",
  "real_test": false,
  "sources_ok": 50,
@@ -9,16 +9,16 @@
   "telegram_ok": 31,
   "telegram_links": 3723
  },
- "links_parsed": 33734,
+ "links_parsed": 33733,
  "candidates": {
   "JP": 661,
   "KR": 262,
-  "DE": 3189,
-  "NL": 1869,
+  "DE": 3193,
+  "NL": 1868,
   "SG": 685,
   "FI": 479
  },
- "tested": 714,
+ "tested": 711,
  "passed": 0,
  "servers": {
   "JP": 50,
@@ -29,10 +29,10 @@
   "FI": 40
  },
  "protocols": {
-  "vless": 232,
-  "trojan": 15,
-  "vmess": 12,
-  "ss": 1
+  "vless": 223,
+  "trojan": 21,
+  "ss": 2,
+  "vmess": 14
  },
- "runtime_sec": 77
+ "runtime_sec": 96
 }
