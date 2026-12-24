@@ -840,13 +840,82 @@ def score(d, history):
     s += min(25.0, history.get(d["key"], {}).get("ok", 0) * 2.5)
     if d.get("real_ms"):
         s += 40  # proven working beats merely reachable
+    if d.get("iran_ms"):
+        s += 80  # answered TCP from inside Iran (Mokhaberat probe)
+        s += 1000.0 / (1 + d["iran_ms"] / 80.0) * 0.5
+    elif d.get("iran_ms") == 0:
+        s -= 80  # tested from Iran, no answer: filtered/dead there
     return s
+
+
+def iran_test(rows, max_tests=140):
+    """TCP-connect test from INSIDE Iran via Globalping's free
+    probes (AS58224 = Iran Telecommunication Company / Mokhaberat).
+    The GitHub runner test only proves a server works abroad;
+    Amir's point: what matters is answering from Iran. Sets
+    d['iran_ms'] (avg ms) or 0 (no answer). Best-effort: any API
+    failure leaves rows untouched."""
+    if os.environ.get("GLOBALPING", "1") == "0":
+        return 0
+    endpoints = {}
+    for d in rows:
+        endpoints.setdefault((d["ip"] or d["host"], d["port"]), []).append(d)
+    targets = list(endpoints.items())[:max_tests]
+    try:
+        with urllib.request.urlopen(
+                "https://api.globalping.io/v1/limits", timeout=15) as r:
+            remaining = json.load(r)["rateLimit"]["measurements"][
+                "create"]["remaining"]
+        targets = targets[:max(0, remaining - 10)]
+    except Exception as e:
+        log(f"globalping limits check failed: {e}")
+    if not targets:
+        log("globalping: no budget/targets, skipping Iran test")
+        return 0
+
+    def one(item):
+        (host, port), ds = item
+        body = json.dumps({
+            "type": "ping", "target": host,
+            "locations": [{"magic": "AS58224"}], "limit": 1,
+            "measurementOptions": {"protocol": "TCP", "port": port,
+                                   "packets": 2}}).encode()
+        req = urllib.request.Request(
+            "https://api.globalping.io/v1/measurements", data=body,
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            mid = json.load(r)["id"]
+        for _ in range(20):
+            time.sleep(2)
+            with urllib.request.urlopen(
+                    f"https://api.globalping.io/v1/measurements/{mid}",
+                    timeout=30) as r:
+                m = json.load(r)
+            if m["status"] == "finished":
+                stats = m["results"][0]["result"].get("stats", {})
+                avg = stats.get("avg")
+                for d in ds:
+                    d["iran_ms"] = int(avg) if avg else 0
+                return bool(avg)
+        return False
+
+    done = ok = 0
+    with concurrent.futures.ThreadPoolExecutor(12) as ex:
+        for fut in concurrent.futures.as_completed(
+                [ex.submit(one, t) for t in targets]):
+            done += 1
+            try:
+                ok += bool(fut.result())
+            except Exception:
+                pass
+    log(f"iran test (Mokhaberat probe): {ok}/{done} answered")
+    return ok
 
 
 def display_name(d, idx, history):
     flag = COUNTRIES[d["country"]][0]
     parts = [f"{flag} {d['country']}-{idx:02d}", d["proto"]]
-    ms = d.get("real_ms") or d.get("tcp_ms")
+    ms = d.get("iran_ms") or d.get("real_ms") or d.get("tcp_ms")
     if ms and ms > 0:
         parts.append(f"{ms}ms")
     if d.get("mbps"):
@@ -1090,8 +1159,14 @@ def main():
             else:
                 for d in rows:
                     d["real_ms"] = first_ms[id(d)]
+    # Iran-side TCP test of the finalists from a Mokhaberat probe;
+    # servers answering from Iran rank first, silent ones sink but
+    # stay in the wide list (probe is one network, not all Iran).
+    iran_test([d for rows in final.values() for d in rows])
     for code, (_, cap, _) in COUNTRIES.items():
-        final[code] = final.get(code, [])[:cap]
+        rows = sorted(final.get(code, []),
+                      key=lambda d: -score(d, history))
+        final[code] = rows[:cap]
 
     stats = {
         "updated_at": now,
